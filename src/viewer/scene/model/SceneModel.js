@@ -3347,7 +3347,8 @@ export class SceneModel extends Component {
         for (let i = 0, len = renderFlags.visibleLayers.length; i < len; i++) {
             const layer = this.layerList[renderFlags.visibleLayers[i]];
             const aabb = layer.getAABB();
-            if (((! testLayerCull) || testLayerCull(aabb)) && activeSectionPlanes.every(p => math.planeAABB3Intersect(p.dir, p.dist, aabb) >= 0)) {
+            // layer._renderers test skips un-finalize'd layers
+            if (layer._renderers && ((! testLayerCull) || testLayerCull(aabb)) && activeSectionPlanes.every(p => math.planeAABB3Intersect(p.dir, p.dist, aabb) >= 0)) {
                 cb(layer);
             }
         }
