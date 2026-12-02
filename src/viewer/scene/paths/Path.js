@@ -1,5 +1,6 @@
 import {utils} from "../utils.js";
 import {Curve} from "./Curve.js"
+import {Component} from "../Component.js";
 
 /**
  * @desc A complex curved path constructed from various {@link Curve} subtypes.
@@ -8,15 +9,19 @@ import {Curve} from "./Curve.js"
  * * You can sample a {@link Path#point} and a {@link Curve#tangent} vector on a Path for any given value of {@link Path#t} in the range ````[0..1]````.
  * * When you set {@link Path#t} on a Path, its {@link Path#point} and {@link Curve#tangent} properties will update accordingly.
  */
+
+/**
+ * @typedef {Object} PathConfiguration
+ * @property {String} [id] Optional ID, unique among all components in the parent {@link Scene}, generated automatically when omitted.
+ * @property {String[]} [paths=[]] IDs or instances of {{#crossLink "path"}}{{/crossLink}} subtypes to add to this Path.
+ * @property {Number} [t=0] Current position on this Path, in range between 0..1.
+ */
 class Path extends Curve {
 
     /**
      * @constructor
-     * @param {Component} [owner]  Owner component. When destroyed, the owner will destroy this SectionPlane as well.
-     * @param {*} [cfg]  Path configuration
-     * @param {String} [cfg.id]  Optional ID, unique among all components in the parent {@link Scene}, generated automatically when omitted.
-     * @param {String []} [cfg.paths=[]] IDs or instances of {{#crossLink "path"}}{{/crossLink}} subtypes to add to this Path.
-     * @param {Number} [cfg.t=0] Current position on this Path, in range between 0..1.
+     * @param {Component} owner Owner component. When destroyed, the owner will destroy this Path as well.
+     * @param {PathConfiguration} [cfg] Path configuration
      */
     constructor(owner, cfg = {}) {
         super(owner, cfg);
@@ -45,7 +50,7 @@ class Path extends Curve {
      *
      * Default value is ````[]````.
      *
-     * @param {{Array of Spline, Path, QuadraticBezierCurve or CubicBezierCurve}} value.
+     * @param {Array<Curve|String|Number>} value The {@link Curve}s, or their IDs.
      */
     set curves(value) {
 
@@ -120,7 +125,7 @@ class Path extends Curve {
     /**
      * Gets the {@link Curve}s in this Path.
      *
-     * @returns {{Array of Spline, Path, QuadraticBezierCurve or CubicBezierCurve}} the {@link Curve}s in this path.
+     * @returns {Curve[]} the {@link Curve}s in this path.
      */
     get curves() {
         return this._curves;
@@ -166,7 +171,7 @@ class Path extends Curve {
      * @return {Number} Length of this path.
      */
     get length() {
-        var lens = this._getCurveLengths();
+        var lens = this.#getCurveLengths();
         return lens[lens.length - 1];
     }
 
@@ -178,7 +183,7 @@ class Path extends Curve {
      */
     getPoint(t) {
         var d = t * this.length;
-        var curveLengths = this._getCurveLengths();
+        var curveLengths = this.#getCurveLengths();
         var i = 0, diff, curve;
         while (i < curveLengths.length) {
             if (curveLengths[i] >= d) {
@@ -192,7 +197,7 @@ class Path extends Curve {
         return null;
     }
 
-    _getCurveLengths() {
+    #getCurveLengths() {
         if (!this._dirty) {
             return this._cachedLengths;
         }
@@ -209,7 +214,7 @@ class Path extends Curve {
         return lengths;
     }
 
-    _getJSON() {
+    #getJSON() {
         var curveIds = [];
         for (var i = 0, len = this._curves.length; i < len; i++) {
             curveIds.push(this._curves[i].id);

@@ -1,7 +1,9 @@
-import {math, Plugin, SceneModel, utils} from "../../viewer/index.js";
+import {math, Plugin, SceneModel, utils, Viewer} from "../../viewer/index.js";
 import {CityJSONDefaultDataSource} from "./CityJSONDefaultDataSource.js";
 
 import earcut from '../../viewer/scene/libs/earcut.js';
+/** @import { ModelStats } from "../index.js" */
+/** @import { Entity } from "../../viewer/scene/Entity.js" */
 
 const tempVec2a = math.vec2();
 const tempVec3a = math.vec3();
@@ -111,16 +113,46 @@ const tempVec3c = math.vec3();
  * @class CityJSONLoaderPlugin
  * @since 2.0.13
  */
+
+/**
+ * A data source through which a {@link CityJSONLoaderPlugin} loads CityJSON files.
+ *
+ * * ````getCityJSON```` - Gets the contents of the given CityJSON file.
+ * * ````cacheBuster```` - Whether cache-busting is enabled.
+ *
+ * @typedef {{
+ *     getCityJSON(src: string | number, ok: (json: any) => void, error: (e: Error) => void): void;
+ *     cacheBuster: boolean;
+ * }} ICityJSONDefaultDataSource
+ */
+
+/**
+ * @typedef {Object} CityJSONLoaderPluginConfiguration
+ * @property {String} [id="cityJSONLoader"] Optional ID for this plugin, so that we can find it within {@link Viewer#plugins}.
+ * @property {ICityJSONDefaultDataSource} [dataSource] A custom data source through which the CityJSONLoaderPlugin can load model and
+ * metadata files. Defaults to an instance of {@link CityJSONDefaultDataSource}, which loads over HTTP.
+ */
+
+/**
+ * @typedef {Object} LoadCityJSONModel
+ * @property {String} [id] ID to assign to the root {@link Entity#id}, unique among all components in the Viewer's {@link Scene}, generated automatically by default.
+ * @property {String} [src] Path to a CityJSON file, as an alternative to the ````cityJSON```` parameter.
+ * @property {ArrayBuffer} [cityJSON] The CityJSON file data, as an alternative to the ````src```` parameter.
+ * @property {Boolean} [loadMetadata=true] Whether to load metadata on CityJSON objects.
+ * @property {Number[]} [origin=[0,0,0]] The model's World-space double-precision 3D origin. Use this to position the model within xeokit's World coordinate system, using double-precision coordinates.
+ * @property {Number[]} [position=[0,0,0]] The model single-precision 3D position, relative to the ````origin```` parameter.
+ * @property {Number[]} [scale=[1,1,1]] The model's scale.
+ * @property {Number[]} [rotation=[0,0,0]] The model's orientation, given as Euler angles in degrees, for each of the X, Y and Z axis.
+ * @property {Number[]} [matrix=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]] The model's world transform matrix. Overrides the position, scale and rotation parameters. Relative to ````origin````.
+ * @property {ModelStats} [stats] Collects model statistics.
+ */
 class CityJSONLoaderPlugin extends Plugin {
 
     /**
      * @constructor
      *
      * @param {Viewer} viewer The Viewer.
-     * @param {Object} cfg  Plugin configuration.
-     * @param {String} [cfg.id="cityJSONLoader"] Optional ID for this plugin, so that we can find it within {@link Viewer#plugins}.
-     * @param {Object} [cfg.dataSource] A custom data source through which the CityJSONLoaderPlugin can load model and
-     * metadata files. Defaults to an instance of {@link CityJSONDefaultDataSource}, which loads over HTTP.
+     * @param {CityJSONLoaderPluginConfiguration} cfg Plugin configuration.
      */
     constructor(viewer, cfg = {}) {
 
@@ -134,7 +166,7 @@ class CityJSONLoaderPlugin extends Plugin {
      *
      * Default value is {@link CityJSONDefaultDataSource}, which loads via HTTP.
      *
-     * @type {Object}
+     * @type {ICityJSONDefaultDataSource}
      */
     get dataSource() {
         return this._dataSource;
@@ -145,7 +177,7 @@ class CityJSONLoaderPlugin extends Plugin {
      *
      * Default value is {@link CityJSONDefaultDataSource}, which loads via HTTP.
      *
-     * @type {Object}
+     * @type {ICityJSONDefaultDataSource}
      */
     set dataSource(value) {
         this._dataSource = value || new CityJSONDefaultDataSource();
@@ -154,24 +186,10 @@ class CityJSONLoaderPlugin extends Plugin {
     /**
      * Loads an ````CityJSON```` model into this CityJSONLoaderPlugin's {@link Viewer}.
      *
-     * @param {*} params Loading parameters.
-     * @param {String} [params.id] ID to assign to the root {@link Entity#id}, unique among all components in the Viewer's {@link Scene}, generated automatically by default.
-     * @param {String} [params.src] Path to a CityJSON file, as an alternative to the ````cityJSON```` parameter.
-     * @param {ArrayBuffer} [params.cityJSON] The CityJSON file data, as an alternative to the ````src```` parameter.
-     * @param {Boolean} [params.loadMetadata=true] Whether to load metadata on CityJSON objects.
-     * @param {Number[]} [params.origin=[0,0,0]] The model's World-space double-precision 3D origin. Use this to position the model within xeokit's World coordinate system, using double-precision coordinates.
-     * @param {Number[]} [params.position=[0,0,0]] The model single-precision 3D position, relative to the ````origin```` parameter.
-     * @param {Number[]} [params.scale=[1,1,1]] The model's scale.
-     * @param {Number[]} [params.rotation=[0,0,0]] The model's orientation, given as Euler angles in degrees, for each of the X, Y and Z axis.
-     * @param {Number[]} [params.matrix=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]] The model's world transform matrix. Overrides the position, scale and rotation parameters. Relative to ````origin````.
-     * @param {Object} [params.stats] Collects model statistics.
-     * @param {Boolean} [params.dtxEnabled=true] When ````true```` (default) use data textures (DTX), where appropriate, to
-     * represent the returned model. Set false to always use vertex buffer objects (VBOs). Note that DTX is only applicable
-     * to non-textured triangle meshes, and that VBOs are always used for meshes that have textures, line segments, or point
-     * primitives. Only works while {@link DTX#enabled} is also ````true````.
+     * @param {LoadCityJSONModel} params Loading parameters.
      * @returns {Entity} Entity representing the model, which will have {@link Entity#isModel} set ````true```` and will be registered by {@link Entity#id} in {@link Scene#models}.
      */
-    load(params = {}) {
+    load(params) {
 
         if (params.id && this.viewer.scene.components[params.id]) {
             this.error("Component with this ID already exists in viewer: " + params.id + " - will autogenerate this ID");
@@ -191,22 +209,22 @@ class CityJSONLoaderPlugin extends Plugin {
         const options = {};
 
         if (params.src) {
-            this._loadModel(params.src, params, options, sceneModel);
+            this.#loadModel(params.src, params, options, sceneModel);
         } else {
             const spinner = this.viewer.scene.canvas.spinner;
             spinner.processes++;
-            this._parseModel(params.cityJSON, params, options, sceneModel);
+            this.#parseModel(params.cityJSON, params, options, sceneModel);
             spinner.processes--;
         }
 
         return sceneModel;
     }
 
-    _loadModel(src, params, options, sceneModel) {
+    #loadModel(src, params, options, sceneModel) {
         const spinner = this.viewer.scene.canvas.spinner;
         spinner.processes++;
         this._dataSource.getCityJSON(params.src, (data) => {
-                this._parseModel(data, params, options, sceneModel);
+                this.#parseModel(data, params, options, sceneModel);
                 spinner.processes--;
             },
             (errMsg) => {
@@ -216,13 +234,13 @@ class CityJSONLoaderPlugin extends Plugin {
             });
     }
 
-    _parseModel(data, params, options, sceneModel) {
+    #parseModel(data, params, options, sceneModel) {
 
         if (sceneModel.destroyed) {
             return;
         }
 
-        const vertices = data.transform ? this._transformVertices(data.vertices, data.transform, options.rotateX) : data.vertices;
+        const vertices = data.transform ? this.#transformVertices(data.vertices, data.transform, options.rotateX) : data.vertices;
 
         const stats = params.stats || {};
         stats.sourceFormat = data.type || "CityJSON";
@@ -267,7 +285,7 @@ class CityJSONLoaderPlugin extends Plugin {
             stats
         };
 
-        this._parseCityJSON(ctx)
+        this.#parseCityJSON(ctx)
 
         sceneModel.finalize();
 
@@ -285,7 +303,7 @@ class CityJSONLoaderPlugin extends Plugin {
         });
     }
 
-    _transformVertices(vertices, transform, rotateX) {
+    #transformVertices(vertices, transform, rotateX) {
         const transformedVertices = [];
         const scale = transform.scale || math.vec3([1, 1, 1]);
         const translate = transform.translate || math.vec3([0, 0, 0]);
@@ -302,18 +320,18 @@ class CityJSONLoaderPlugin extends Plugin {
         return transformedVertices;
     }
 
-    _parseCityJSON(ctx) {
+    #parseCityJSON(ctx) {
         const data = ctx.data;
         const cityObjects = data.CityObjects;
         for (const objectId in cityObjects) {
             if (cityObjects.hasOwnProperty(objectId)) {
                 const cityObject = cityObjects[objectId];
-                this._parseCityObject(ctx, cityObject, objectId);
+                this.#parseCityObject(ctx, cityObject, objectId);
             }
         }
     }
 
-    _parseCityObject(ctx, cityObject, objectId) {
+    #parseCityObject(ctx, cityObject, objectId) {
 
         const sceneModel = ctx.sceneModel;
         const data = ctx.data;
@@ -377,10 +395,10 @@ class CityJSONLoaderPlugin extends Plugin {
             }
 
             if (surfaceMaterials) {
-                this._parseGeometrySurfacesWithOwnMaterials(ctx, geometry, surfaceMaterials, meshIds);
+                this.#parseGeometrySurfacesWithOwnMaterials(ctx, geometry, surfaceMaterials, meshIds);
 
             } else {
-                this._parseGeometrySurfacesWithSharedMaterial(ctx, geometry, objectMaterial, meshIds);
+                this.#parseGeometrySurfacesWithSharedMaterial(ctx, geometry, objectMaterial, meshIds);
             }
         }
 
@@ -395,7 +413,7 @@ class CityJSONLoaderPlugin extends Plugin {
         }
     }
 
-    _parseGeometrySurfacesWithOwnMaterials(ctx, geometry, surfaceMaterials, meshIds) {
+    #parseGeometrySurfacesWithOwnMaterials(ctx, geometry, surfaceMaterials, meshIds) {
 
         const geomType = geometry.type;
 
@@ -411,14 +429,14 @@ class CityJSONLoaderPlugin extends Plugin {
 
             case "CompositeSurface":
                 const surfaces = geometry.boundaries;
-                this._parseSurfacesWithOwnMaterials(ctx, surfaceMaterials, surfaces, meshIds);
+                this.#parseSurfacesWithOwnMaterials(ctx, surfaceMaterials, surfaces, meshIds);
                 break;
 
             case "Solid":
                 const shells = geometry.boundaries;
                 for (let j = 0; j < shells.length; j++) {
                     const surfaces = shells[j];
-                    this._parseSurfacesWithOwnMaterials(ctx, surfaceMaterials, surfaces, meshIds);
+                    this.#parseSurfacesWithOwnMaterials(ctx, surfaceMaterials, surfaces, meshIds);
                 }
                 break;
 
@@ -429,7 +447,7 @@ class CityJSONLoaderPlugin extends Plugin {
                 for (let j = 0; j < solids.length; j++) {
                     for (let k = 0; k < solids[j].length; k++) {
                         const surfaces = solids[j][k];
-                        this._parseSurfacesWithOwnMaterials(ctx, surfaceMaterials, surfaces, meshIds);
+                        this.#parseSurfacesWithOwnMaterials(ctx, surfaceMaterials, surfaces, meshIds);
                     }
                 }
                 break;
@@ -439,7 +457,7 @@ class CityJSONLoaderPlugin extends Plugin {
         }
     }
 
-    _parseSurfacesWithOwnMaterials(ctx, surfaceMaterials, surfaces, meshIds) {
+    #parseSurfacesWithOwnMaterials(ctx, surfaceMaterials, surfaces, meshIds) {
 
         const vertices = ctx.vertices;
         const sceneModel = ctx.sceneModel;
@@ -465,7 +483,7 @@ class CityJSONLoaderPlugin extends Plugin {
                     holes.push(face.length);
                 }
 
-                const newFace = this._extractLocalIndices(ctx, surface[j], sharedIndices, geometryCfg);
+                const newFace = this.#extractLocalIndices(ctx, surface[j], sharedIndices, geometryCfg);
 
                 face.push(...newFace);
             }
@@ -490,7 +508,7 @@ class CityJSONLoaderPlugin extends Plugin {
                     });
                 }
 
-                const normal = this._getNormalOfPositions(pList, math.vec3());
+                const normal = this.#getNormalOfPositions(pList, math.vec3());
 
                 // Convert to 2D
 
@@ -498,7 +516,7 @@ class CityJSONLoaderPlugin extends Plugin {
 
                 for (let k = 0; k < pList.length; k++) {
 
-                    this._to2D(pList[k], normal, tempVec2a);
+                    this.#to2D(pList[k], normal, tempVec2a);
 
                     pv.unshift(tempVec2a[0]);
                     pv.unshift(tempVec2a[1]);
@@ -536,7 +554,7 @@ class CityJSONLoaderPlugin extends Plugin {
         }
     }
 
-    _parseGeometrySurfacesWithSharedMaterial(ctx, geometry, objectMaterial, meshIds) {
+    #parseGeometrySurfacesWithSharedMaterial(ctx, geometry, objectMaterial, meshIds) {
 
         const sceneModel = ctx.sceneModel;
         const sharedIndices = [];
@@ -557,14 +575,14 @@ class CityJSONLoaderPlugin extends Plugin {
             case "MultiSurface":
             case "CompositeSurface":
                 const surfaces = geometry.boundaries;
-                this._parseSurfacesWithSharedMaterial(ctx, surfaces, sharedIndices, geometryCfg);
+                this.#parseSurfacesWithSharedMaterial(ctx, surfaces, sharedIndices, geometryCfg);
                 break;
 
             case "Solid":
                 const shells = geometry.boundaries;
                 for (let j = 0; j < shells.length; j++) {
                     const surfaces = shells[j];
-                    this._parseSurfacesWithSharedMaterial(ctx, surfaces, sharedIndices, geometryCfg);
+                    this.#parseSurfacesWithSharedMaterial(ctx, surfaces, sharedIndices, geometryCfg);
                 }
                 break;
 
@@ -574,7 +592,7 @@ class CityJSONLoaderPlugin extends Plugin {
                 for (let j = 0; j < solids.length; j++) {
                     for (let k = 0; k < solids[j].length; k++) {
                         const surfaces = solids[j][k];
-                        this._parseSurfacesWithSharedMaterial(ctx, surfaces, sharedIndices, geometryCfg);
+                        this.#parseSurfacesWithSharedMaterial(ctx, surfaces, sharedIndices, geometryCfg);
                     }
                 }
                 break;
@@ -605,7 +623,7 @@ class CityJSONLoaderPlugin extends Plugin {
         }
     }
 
-    _parseSurfacesWithSharedMaterial(ctx, surfaces, sharedIndices, primitiveCfg) {
+    #parseSurfacesWithSharedMaterial(ctx, surfaces, sharedIndices, primitiveCfg) {
 
         const vertices = ctx.vertices;
 
@@ -618,7 +636,7 @@ class CityJSONLoaderPlugin extends Plugin {
                 if (boundary.length > 0) {
                     holes.push(boundary.length);
                 }
-                const newBoundary = this._extractLocalIndices(ctx, surfaces[i][j], sharedIndices, primitiveCfg);
+                const newBoundary = this.#extractLocalIndices(ctx, surfaces[i][j], sharedIndices, primitiveCfg);
                 boundary.push(...newBoundary);
             }
 
@@ -640,11 +658,11 @@ class CityJSONLoaderPlugin extends Plugin {
                     });
                 }
 
-                const normal = this._getNormalOfPositions(pList, math.vec3());
+                const normal = this.#getNormalOfPositions(pList, math.vec3());
                 let pv = [];
 
                 for (let k = 0; k < pList.length; k++) {
-                    this._to2D(pList[k], normal, tempVec2a);
+                    this.#to2D(pList[k], normal, tempVec2a);
                     pv.unshift(tempVec2a[0]);
                     pv.unshift(tempVec2a[1]);
                 }
@@ -660,7 +678,7 @@ class CityJSONLoaderPlugin extends Plugin {
         }
     }
 
-    _extractLocalIndices(ctx, boundary, sharedIndices, geometryCfg) {
+    #extractLocalIndices(ctx, boundary, sharedIndices, geometryCfg) {
 
         const vertices = ctx.vertices;
         const newBoundary = []
@@ -687,7 +705,7 @@ class CityJSONLoaderPlugin extends Plugin {
         return newBoundary
     }
 
-    _getNormalOfPositions(positions, normal) {
+    #getNormalOfPositions(positions, normal) {
 
         for (let i = 0; i < positions.length; i++) {
 
@@ -704,7 +722,7 @@ class CityJSONLoaderPlugin extends Plugin {
         return math.normalizeVec3(normal);
     }
 
-    _to2D(_p, _n, re) {
+    #to2D(_p, _n, re) {
 
         const p = tempVec3a;
         const n = tempVec3b;

@@ -1,4 +1,5 @@
 import {Plugin} from "../../viewer/Plugin.js";
+import {Viewer} from "../../viewer/Viewer.js";
 import {AngleMeasurement} from "./AngleMeasurement.js";
 import {AngleMeasurementsMouseControl} from "./AngleMeasurementsMouseControl.js";
 
@@ -244,18 +245,41 @@ import {AngleMeasurementsMouseControl} from "./AngleMeasurementsMouseControl.js"
  * angleMeasurementsTouchControl.activate();
  * ````
  */
+
+/**
+ * Event fired by {@link AngleMeasurementsPlugin} when the mouse enters over an {@link AngleMeasurement}.
+ *
+ * @typedef {Object} AngleMeasurementMouseOverEvent
+ * @property {AngleMeasurementsPlugin} plugin The plugin.
+ * @property {AngleMeasurement} angleMeasurement The measurement.
+ * @property {AngleMeasurement} measurement The measurement.
+ * @property {MouseEvent} event The original mouse event.
+ */
+
+/**
+ * Event fired by {@link AngleMeasurementsPlugin} when the mouse leaves an {@link AngleMeasurement}.
+ *
+ * @typedef {Object} AngleMeasurementMouseLeaveEvent
+ * @property {AngleMeasurementsPlugin} plugin The plugin.
+ * @property {AngleMeasurement} angleMeasurement The measurement.
+ * @property {AngleMeasurement} measurement The measurement.
+ * @property {MouseEvent} event The original mouse event.
+ */
+
+/**
+ * @typedef {Object} AngleMeasurementsPluginConfiguration
+ * @property {String} [id="AngleMeasurements"] Optional ID for this plugin, so that we can find it within {@link Viewer#plugins}.
+ * @property {HTMLElement} [container] Container DOM element for markers and labels. Defaults to ````document.body````, but different element should be specified to capture it with {@link Viewer.getSnapshotWithPlugins}.
+ * @property {string} [defaultColor=null] The default color of the dots, wire and label.
+ * @property {boolean} [defaultLabelsVisible=true] The default value of {@link AngleMeasurement.labelsVisible}.
+ * @property {number} [zIndex] If set, the wires, dots and labels will have this zIndex (+1 for dots and +2 for labels).
+ */
 export class AngleMeasurementsPlugin extends Plugin {
 
     /**
      * @constructor
      * @param {Viewer} viewer The Viewer.
-     * @param {Object} [cfg]  Plugin configuration.
-     * @param {String} [cfg.id="AngleMeasurements"] Optional ID for this plugin, so that we can find it within {@link Viewer#plugins}.
-     * @param {HTMLElement} [cfg.container] Container DOM element for markers and labels. Defaults to ````document.body````, but different element should be specified to capture it with {@link Viewer.getSnapshotWithPlugins}.
-     * @param {string} [cfg.defaultColor=null] The default color of the dots, wire and label.
-     * @param {boolean} [cfg.defaultLabelsVisible=true] The default value of {@link AngleMeasurement.labelsVisible}.
-     * @param {number} [cfg.zIndex] If set, the wires, dots and labels will have this zIndex (+1 for dots and +2 for labels).
-     * @param {PointerCircle} [cfg.pointerLens] A PointerLens to help the user position the pointer. This can be shared with other plugins.
+     * @param {AngleMeasurementsPluginConfiguration} [cfg] Plugin configuration.
      */
     constructor(viewer, cfg = {}) {
 
@@ -301,7 +325,7 @@ export class AngleMeasurementsPlugin extends Plugin {
 
     /**
      * Gets the plugin's HTML container element, if any.
-     * @returns {*|HTMLElement|HTMLElement}
+     * @returns {HTMLElement}
      */
     getContainerElement() {
         return this._container;
@@ -331,7 +355,7 @@ export class AngleMeasurementsPlugin extends Plugin {
     /**
      * Gets the existing {@link AngleMeasurement}s, each mapped to its {@link AngleMeasurement#id}.
      *
-     * @type {{String:AngleMeasurement}}
+     * @type {{[key: string]: AngleMeasurement}}
      */
     get measurements() {
         return this._measurements;
@@ -344,16 +368,19 @@ export class AngleMeasurementsPlugin extends Plugin {
      *
      * @param {Object} params {@link AngleMeasurement} configuration.
      * @param {String} params.id Unique ID to assign to {@link AngleMeasurement#id}. The AngleMeasurement will be registered by this in {@link AngleMeasurementsPlugin#measurements} and {@link Scene.components}. Must be unique among all components in the {@link Viewer}.
+     * @param {Object} params.origin Origin.
      * @param {Number[]} params.origin.worldPos Origin World-space 3D position.
      * @param {Entity} params.origin.entity Origin Entity.
+     * @param {Object} params.corner Corner.
      * @param {Number[]} params.corner.worldPos Corner World-space 3D position.
      * @param {Entity} params.corner.entity Corner Entity.
+     * @param {Object} params.target Target.
      * @param {Number[]} params.target.worldPos Target World-space 3D position.
      * @param {Entity} params.target.entity Target Entity.
      * @param {Boolean} [params.visible=true] Whether to initially show the {@link AngleMeasurement}.
      * @returns {AngleMeasurement} The new {@link AngleMeasurement}.
      */
-    createMeasurement(params = {}) {
+    createMeasurement(params) {
         if (this.viewer.scene.components[params.id]) {
             this.error("Viewer scene component with this ID already exists: " + params.id);
             delete params.id;
