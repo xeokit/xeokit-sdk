@@ -1,0 +1,19 @@
+{
+  "name": "xeokit-sdk-declarations-tooling",
+  "private": true,
+  "description": "Generates TypeScript declarations from the JSDoc comments in src/ and normalizes them for a comparison with types/.",
+  "scripts": {
+    "generate": "tsc --project tsconfig.js.json",
+    "normalize": "cd ../.. && eslint --config scripts/declarations/eslint.config.mjs --fix gen-types types"
+  },
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "@types/node": "^22.10.6",
+    "@typescript-eslint/parser": "^8.72.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-import-x": "^4.17.1",
+    "eslint-plugin-jsdoc": "^63.3.3",
+    "eslint-plugin-no-comments": "^1.2.1",
+    "typescript": "^5.9.3"
+  }
+}
