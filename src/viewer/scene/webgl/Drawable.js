@@ -1,3 +1,8 @@
+/** @import { EdgeMaterial } from "../materials/EdgeMaterial.js" */
+/** @import { EmphasisMaterial } from "../materials/EmphasisMaterial.js" */
+/** @import { FrameContext } from "./FrameContext.js" */
+/** @import { RenderFlags } from "./RenderFlags.js" */
+
 /**
  * @desc A drawable {@link Scene} element.
  *

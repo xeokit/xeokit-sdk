@@ -4,6 +4,7 @@ import {
     PhongMaterial,
     ReadableGeometry
 } from "../../viewer/index.js";
+/** @import { Texture } from "../../viewer/scene/materials/Texture.js" */
 
 /**
  *

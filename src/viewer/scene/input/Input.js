@@ -2,6 +2,27 @@ import {Component} from '../Component.js';
 import {math} from '../math/math.js';
 
 /**
+ * Events that an {@link Input} fires. Each property is an event name. The type of the property is the type of the value that the event passes to its callbacks.
+ *
+ * @typedef {Object} InputEvents
+ * @property {Number[]} mousedown Fired when a mouse button is pressed over the canvas. The value is the canvas position.
+ * @property {Number[]} mouseup Fired when a mouse button is released over the canvas. The value is the canvas position.
+ * @property {Number[]} mouseclicked Fired when the mouse is clicked over the canvas. The value is the canvas position.
+ * @property {Number[]} click Fired on a click over the canvas. The value is the canvas position.
+ * @property {Number[]} dblclick Fired on a double click over the canvas. The value is the canvas position.
+ * @property {Number[]} mousemove Fired when the mouse moves over the canvas. The value is the canvas position.
+ * @property {Number[]} mouseenter Fired when the mouse enters the canvas. The value is the canvas position.
+ * @property {Number[]} mouseleave Fired when the mouse leaves the canvas. The value is the canvas position.
+ * @property {Number[]} contextmenu Fired on a context menu event over the canvas. The value is the canvas position.
+ * @property {Number} mousewheel Fired when the mouse wheel turns over the canvas. The value is the wheel delta.
+ * @property {Number} keydown Fired when a key is pressed. The value is the key code.
+ * @property {Number} keyup Fired when a key is released. The value is the key code.
+ * @property {[Number, Number[]]} touchstart Fired when a touch starts. The value is the touch identifier and the canvas position.
+ * @property {[Number, Number[]]} touchend Fired when a touch ends. The value is the touch identifier and the canvas position.
+ * @property {Boolean} enabled Fired when {@link Input#setEnabled} changes the state. The value is the new state.
+ */
+
+/**
  * @desc Meditates mouse, touch and keyboard events for various interaction controls.
  *
  * Ordinarily, you would only use this component as a utility to help manage input events and state for your
@@ -135,6 +156,8 @@ import {math} from '../math/math.js';
  * ````javascript
  * myViewer.scene.input.setKeyboardEnabled(true)
  * ````
+ *
+ * @extends {Component<InputEvents>}
  */
 class Input extends Component {
 
@@ -1038,10 +1061,10 @@ class Input extends Component {
 
         this._keyboardEventsElement = cfg.keyboardEventsElement || document;
 
-        this._bindEvents();
+        this.#bindEvents();
     }
 
-    _bindEvents() {
+    #bindEvents() {
 
         if (this._eventsBound) {
             return;
@@ -1086,7 +1109,7 @@ class Input extends Component {
                 return;
             }
             this.mouseover = true;
-            this._getMouseCanvasPos(e);
+            this.#getMouseCanvasPos(e);
             this.fire("mouseenter", this.mouseCanvasPos, true);
         });
 
@@ -1095,7 +1118,7 @@ class Input extends Component {
                 return;
             }
             this.mouseover = false;
-            this._getMouseCanvasPos(e);
+            this.#getMouseCanvasPos(e);
             this.fire("mouseleave", this.mouseCanvasPos, true);
         });
 
@@ -1116,7 +1139,7 @@ class Input extends Component {
                 default:
                     break;
             }
-            this._getMouseCanvasPos(e);
+            this.#getMouseCanvasPos(e);
             this.element.focus();
             this.fire("mousedown", this.mouseCanvasPos, true);
             if (this.mouseover) {
@@ -1166,7 +1189,7 @@ class Input extends Component {
                 default:
                     break;
             }
-            this._getMouseCanvasPos(e);
+            this.#getMouseCanvasPos(e);
             this.fire("click", this.mouseCanvasPos, true);
             if (this.mouseover) {
                 e.preventDefault();
@@ -1192,7 +1215,7 @@ class Input extends Component {
                 default:
                     break;
             }
-            this._getMouseCanvasPos(e);
+            this.#getMouseCanvasPos(e);
             this.fire("dblclick", this.mouseCanvasPos, true);
             if (this.mouseover) {
                 e.preventDefault();
@@ -1207,7 +1230,7 @@ class Input extends Component {
             if (!this.enabled) {
                 return;
             }
-            this._getMouseCanvasPos(e);
+            this.#getMouseCanvasPos(e);
             tickifedMouseMoveFn();  
             if (this.mouseover) {
                 e.preventDefault();
@@ -1218,7 +1241,7 @@ class Input extends Component {
             if (!this.enabled) {
                 return;
             }
-            this._getMouseCanvasPos(e);
+            this.#getMouseCanvasPos(e);
             this.fire("contextmenu", this.mouseCanvasPos, true);
         });
 
@@ -1260,7 +1283,7 @@ class Input extends Component {
                 return;
             }
             [...e.changedTouches].forEach(e => {
-                this.fire("touchstart", [ e.identifier, this._getTouchCanvasPos(e) ], true);
+                this.fire("touchstart", [ e.identifier, this.#getTouchCanvasPos(e) ], true);
             });
         });
 
@@ -1269,14 +1292,14 @@ class Input extends Component {
                 return;
             }
             [...e.changedTouches].forEach(e => {
-                this.fire("touchend", [ e.identifier, this._getTouchCanvasPos(e) ], true);
+                this.fire("touchend", [ e.identifier, this.#getTouchCanvasPos(e) ], true);
             });
         });
 
         this._eventsBound = true;
     }
 
-    _unbindEvents() {
+    #unbindEvents() {
         if (!this._eventsBound) {
             return;
         }
@@ -1305,7 +1328,7 @@ class Input extends Component {
         this._eventsBound = false;
     }
 
-    _getTouchCanvasPos(event) {
+    #getTouchCanvasPos(event) {
         let element = event.target;
         let totalOffsetLeft = 0;
         let totalOffsetTop = 0;
@@ -1317,7 +1340,7 @@ class Input extends Component {
         return [ event.pageX - totalOffsetLeft, event.pageY - totalOffsetTop ];
     }
 
-    _getMouseCanvasPos(event) {
+    #getMouseCanvasPos(event) {
         if (!event) {
             event = window.event;
             this.mouseCanvasPos[0] = event.x;
@@ -1387,7 +1410,7 @@ class Input extends Component {
      */
     destroy() {
         super.destroy();
-        this._unbindEvents();
+        this.#unbindEvents();
     }
 }
 

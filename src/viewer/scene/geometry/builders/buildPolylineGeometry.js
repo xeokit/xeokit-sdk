@@ -1,4 +1,12 @@
 import {utils} from '../../utils.js';
+/** @import { Curve } from "../../paths/Curve.js" */
+/** @import { ReadableGeometryConfiguration } from "../ReadableGeometry.js" */
+
+/**
+ * @typedef {Object} buildPolylineGeometryConfiguration
+ * @property {String} [id] Optional ID, unique among all components in the parent {@link Scene}, generated automatically when omitted.
+ * @property {Number[]} [points]  3D points indicating vertices position.
+ */
 
 /**
  * @desc Creates a 3D polyline {@link Geometry}.
@@ -57,10 +65,8 @@ import {utils} from '../../utils.js';
  * ````
  *
  * @function buildPolylineGeometry
- * @param {*} [cfg] Configs
- * @param {String} [cfg.id] Optional ID, unique among all components in the parent {@link Scene}, generated automatically when omitted.
- * @param {Number[]} [cfg.points]  3D points indicating vertices position.
- * @returns {Object} Configuration for a {@link Geometry} subtype.
+ * @param {buildPolylineGeometryConfiguration} [cfg] Configs
+ * @returns {ReadableGeometryConfiguration} Configuration for a {@link Geometry} subtype.
  */
 function buildPolylineGeometry(cfg = {}) {
 
@@ -83,6 +89,13 @@ function buildPolylineGeometry(cfg = {}) {
         indices: indices,
     });
 }
+
+/**
+ * @typedef {Object} buildPolylineGeometryFromCurveConfiguration
+ * @property {String} [id] Optional ID, unique among all components in the parent {@link Scene}, generated automatically when omitted.
+ * @property {Curve} curve  Curve for which polyline will be created.
+ * @property {Number} [divisions]  The number of divisions.
+ */
 
 /**
  * @desc Creates a 3D polyline from curve {@link Geometry}.
@@ -188,11 +201,8 @@ function buildPolylineGeometry(cfg = {}) {
  * ````
  *
  * @function buildPolylineGeometryFromCurve
- * @param {*} [cfg] Configs
- * @param {String} [cfg.id] Optional ID, unique among all components in the parent {@link Scene}, generated automatically when omitted.
- * @param {Object} [cfg.curve]  Curve for which polyline will be created.
- * @param {Number} [cfg.divisions]  The number of divisions.
- * @returns {Object} Configuration for a {@link Geometry} subtype.
+ * @param {buildPolylineGeometryFromCurveConfiguration} [cfg] Configs
+ * @returns {ReadableGeometryConfiguration} Configuration for a {@link Geometry} subtype.
  */
 function buildPolylineGeometryFromCurve(cfg = {}) {
 

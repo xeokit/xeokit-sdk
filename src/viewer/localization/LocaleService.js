@@ -144,14 +144,18 @@ import {Map} from "./../scene/utils/Map.js";
  * ````
  * @since 2.0
  */
+
+/**
+ * @typedef {Object} LocaleServiceConfiguration
+ * @property {*} [messages] The locale translations.
+ * @property {String} [locale]
+ */
 class LocaleService {
 
     /**
      * Constructs a LocaleService.
      *
-     * @param {*} [params={}]
-     * @param {JSON} [params.messages]
-     * @param {String} [params.locale]
+     * @param {LocaleServiceConfiguration} [params={}]
      */
     constructor(params = {}) {
 
@@ -386,6 +390,23 @@ class LocaleService {
         }
     }
 
+    /**
+     * Subscribes to the "updated" event on this LocaleService, fired with this LocaleService when the
+     * translations are replaced, or with the new locale when the locale changes.
+     *
+     * @overload
+     * @param {"updated"} event The event
+     * @param {(e: LocaleService | string) => void} callback Callback fired on the event
+     * @return {String} Handle to the subscription, which may be used to unsubscribe with {@link #off}.
+     */
+    /**
+     * Subscribes to an event on this LocaleService.
+     *
+     * @overload
+     * @param {String} event The event
+     * @param {Function} callback Callback fired on the event
+     * @return {String} Handle to the subscription, which may be used to unsubscribe with {@link #off}.
+     */
     /**
      * Subscribes to an event on this LocaleService.
      *

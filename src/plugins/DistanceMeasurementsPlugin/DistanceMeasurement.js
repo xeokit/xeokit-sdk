@@ -1,6 +1,7 @@
 import {Dot3D, Label3D, Wire3D} from "../lib/ui/index.js";
 import {math} from "../../viewer/scene/math/math.js";
 import {Component} from "../../viewer/scene/Component.js";
+/** @import { DistanceMeasurementsPlugin } from "./DistanceMeasurementsPlugin.js" */
 
 const tmpVec3a = math.vec3();
 const tmpVec3b = math.vec3();
@@ -337,10 +338,20 @@ class DistanceMeasurement extends Component {
         return this._length;
     }
 
+    /**
+     * Gets the color of this DistanceMeasurement.
+     *
+     * @type {String}
+     */
     get color() {
         return this._color;
     }
 
+    /**
+     * Sets the color of this DistanceMeasurement.
+     *
+     * @type {String}
+     */
     set color(value) {
         this._color = value;
         this._originDot.setFillColor(value);
@@ -661,7 +672,7 @@ class DistanceMeasurement extends Component {
 
     /**
      * Sets if this DistanceMeasurement appears highlighted.
-     * @param highlighted
+     * @param {Boolean} highlighted
      */
     setHighlighted(highlighted) {
         this._drawables.forEach(d => d.setHighlighted(highlighted));

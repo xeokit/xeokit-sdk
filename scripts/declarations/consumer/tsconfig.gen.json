@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "paths": { "@xeokit/xeokit-sdk": ["../../../gen-types/index.d.ts"] }
+  }
+}

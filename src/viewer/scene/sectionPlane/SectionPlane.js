@@ -54,6 +54,14 @@ const up    = math.vec3([0,  1,  0]);
  * });
  * ````
  */
+
+/**
+ * @typedef {Object} SectionPlaneConfiguration
+ * @property {String} [id] Optional ID, unique among all components in the parent {@link Scene}, generated automatically when omitted.
+ * @property {Boolean} [active=true] Indicates whether or not this SectionPlane is active.
+ * @property {Number[]} [pos=[0,0,0]] World-space position of the SectionPlane.
+ * @property {Number[]} [dir=[0,0,-1]] Vector perpendicular to the plane surface, indicating the SectionPlane plane orientation.
+ */
 class SectionPlane extends Component {
 
     /**
@@ -65,12 +73,8 @@ class SectionPlane extends Component {
 
     /**
      * @constructor
-     * @param {Component} [owner]  Owner component. When destroyed, the owner will destroy this SectionPlane as well.
-     * @param {*} [cfg]  SectionPlane configuration
-     * @param  {String} [cfg.id] Optional ID, unique among all components in the parent {@link Scene}, generated automatically when omitted.
-     * @param {Boolean} [cfg.active=true] Indicates whether or not this SectionPlane is active.
-     * @param {Number[]} [cfg.pos=[0,0,0]] World-space position of the SectionPlane.
-     * @param {Number[]} [cfg.dir=[0,0,-1]] Vector perpendicular to the plane surface, indicating the SectionPlane plane orientation.
+     * @param {Component} [owner] Owner component. When destroyed, the owner will destroy this SectionPlane as well.
+     * @param {SectionPlaneConfiguration} [cfg] SectionPlane configuration
      */
     constructor(owner, cfg = {}) {
 
@@ -158,7 +162,7 @@ class SectionPlane extends Component {
         const angle = Math.acos(Math.min(1, math.dotVec3(quatUp, dirOnlyUp)));
         const sign = Math.sign(math.dotVec3(this._state.dir, math.cross3Vec3(quatUp, dirOnlyUp, tempVec3b)));
         this._state.roll = sign * angle;
-        this._onDirUpdated();
+        this.#onDirUpdated();
     }
 
     /**
@@ -181,7 +185,7 @@ class SectionPlane extends Component {
      */
     set roll(value) {
         this._state.roll = value || 0;
-        this._onDirRollUpdated();
+        this.#onDirRollUpdated();
     }
 
     /**
@@ -204,10 +208,10 @@ class SectionPlane extends Component {
      */
     set dir(value) {
         this._state.dir.set(value || front);
-        this._onDirRollUpdated();
+        this.#onDirRollUpdated();
     }
 
-    _onDirRollUpdated() {
+    #onDirRollUpdated() {
         math.vec3PairToQuaternion(back, this._state.dir, this._state.quaternion);
 
         tempVec4a[0] = 0;
@@ -218,10 +222,10 @@ class SectionPlane extends Component {
 
         math.mulQuaternions(this._state.quaternion, tempVec4a, this._state.quaternion);
 
-        this._onDirUpdated();
+        this.#onDirUpdated();
     }
 
-    _onDirUpdated() {
+    #onDirUpdated() {
         this._state.dist = (-math.dotVec3(this._state.pos, this._state.dir));
         this.glRedraw();
         this.fire("dir", this._state.dir);

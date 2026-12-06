@@ -1,0 +1,74 @@
+{
+  "_comment": "Differences between types/ and gen-types/ that stay. compare.mjs reports them as accepted, not as open. In each case the code proves types/ wrong, so gen-types/ follows the code. The key format is the same as in the compare.mjs report.",
+  "declarationsMissing": {
+    "CubeTextureConfiguraton": "Misspelled copy of CubeTextureConfiguration in types/viewer/scene/lights/ReflectionMap.d.ts. gen-types/ has CubeTextureConfiguration.",
+    "PathJson": "types/viewer/scene/paths/Path.d.ts is a copy of QuadraticBezierCurve.d.ts. Path.js has a private #getJSON() only and no PathJson."
+  },
+  "rootExportsMissing": {
+    "CubeTextureConfiguraton": "Misspelled name, see declarationsMissing.",
+    "PathJson": "Does not exist in the code, see declarationsMissing."
+  },
+  "membersMissing": {
+    "SpecularMaterialConfiguration.glossines": "Misspelled. SpecularMaterial.js reads cfg.glossiness, which gen-types/ declares.",
+    "TickEvent.sceneID": "core.js fires the tick event with sceneId. gen-types/ declares sceneId.",
+    "SceneModelEntity.parent": "SceneModelEntity.js has no parent member.",
+    "SceneModelEntity.origin": "SceneModelEntity.js has no origin member.",
+    "SceneModelEntity.castsShadow": "SceneModelEntity.js has no castsShadow member.",
+    "SceneModelEntity.receivesShadow": "SceneModelEntity.js has no receivesShadow member.",
+    "SceneModelEntity.destroy": "SceneModelEntity.js has _destroy() only. SceneModel destroys its entities.",
+    "Mesh.getEachVertex": "Mesh.js has no getEachVertex(). Only the abstract Entity and SceneModel layers declare it.",
+    "Node.originalSystemId": "Node.js has no originalSystemId. MetaObject has it.",
+    "Path.v0": "Path.d.ts in types/ is a copy of QuadraticBezierCurve.d.ts. Path.js has no v0.",
+    "Path.v1": "Path.d.ts in types/ is a copy of QuadraticBezierCurve.d.ts. Path.js has no v1.",
+    "Path.v2": "Path.d.ts in types/ is a copy of QuadraticBezierCurve.d.ts. Path.js has no v2.",
+    "Path.getJSON": "Path.d.ts in types/ is a copy of QuadraticBezierCurve.d.ts. Path.js has a private #getJSON() only.",
+    "PointerLens.centerPos": "PointerLens.js has no centerPos member.",
+    "PointerLens.cursorPos": "PointerLens.js has no cursorPos member. The pointer position is canvasPos.",
+    "PointerLens.lensPosToggle": "PointerLens.js keeps this in the private field _lensPosToggle. It is a constructor option only.",
+    "PointerLens.lensPosToggleVertical": "PointerLens.js has no lensPosToggleVertical member.",
+    "PointerLens.lensPosToggleAmount": "PointerLens.js keeps this in the private field _lensPosToggleAmount. It is a constructor option only.",
+    "AngleMeasurement.highlighted": "AngleMeasurement.js has the method setHighlighted(), not a highlighted property.",
+    "DistanceMeasurement.highlighted": "DistanceMeasurement.js has the method setHighlighted(), not a highlighted property.",
+    "DistanceMeasurement.xLabelVisible": "DistanceMeasurement.js has xLabelEnabled, not xLabelVisible.",
+    "DistanceMeasurement.yLabelVisible": "DistanceMeasurement.js has yLabelEnabled, not yLabelVisible.",
+    "DistanceMeasurement.zLabelVisible": "DistanceMeasurement.js has zLabelEnabled, not zLabelVisible.",
+    "DistanceMeasurement.lengthLabelVisible": "DistanceMeasurement.js has lengthLabelEnabled, not lengthLabelVisible.",
+    "AngleMeasurementsControl.plugin": "The abstract control has no plugin member. Both concrete controls (mouse and touch) declare plugin, and AngleMeasurementsPlugin.control returns a concrete control.",
+    "DistanceMeasurementsControl.plugin": "The abstract control has no plugin member. Both concrete controls (mouse and touch) declare plugin, and DistanceMeasurementsPlugin.control returns a concrete control.",
+    "DistanceMeasurementMouseOverEvent.angleMeasurement": "DistanceMeasurementsPlugin.js fires mouseOver with distanceMeasurement, not angleMeasurement.",
+    "DistanceMeasurementMouseLeaveEvent.angleMeasurement": "DistanceMeasurementsPlugin.js fires mouseLeave with distanceMeasurement, not angleMeasurement.",
+    "LoadGLTFModel.metaModelData": "GLTFLoaderPlugin.js reads metaModelJSON, which gen-types/ declares.",
+    "LoadGLTFModel.includeTypes": "GLTFLoaderPlugin.js does not read includeTypes.",
+    "LoadGLTFModel.excludeTypes": "GLTFLoaderPlugin.js does not read excludeTypes.",
+    "LoadGLTFModel.performance": "GLTFLoaderPlugin.js does not read performance.",
+    "LoadDotBIMModel.bim": "DotBIMLoaderPlugin.js reads dotBIM, which gen-types/ declares.",
+    "LoadIFCOpenShellModel.scale": "IFCOpenShellLoaderPlugin.js does not read scale.",
+    "LoadIFCOpenShellModel.stats": "IFCOpenShellLoaderPlugin.js does not read stats.",
+    "XKTLoaderPluginConfiguration.includeIds": "The XKTLoaderPlugin constructor does not read cfg.includeIds. includeIds is a load() parameter and a plugin property, which gen-types/ declares."
+  },
+  "eventsUntyped": {
+    "Scene.objectHighlighted": "No code fires objectHighlighted. The callback is never called.",
+    "AngleMeasurementsControl.measurementStart": "The controls fire this event on AngleMeasurementsPlugin, which gen-types/ types.",
+    "AngleMeasurementsControl.measurementEnd": "The controls fire this event on AngleMeasurementsPlugin, which gen-types/ types.",
+    "AngleMeasurementsControl.measurementCancel": "The controls fire this event on AngleMeasurementsPlugin, which gen-types/ types.",
+    "DistanceMeasurementsControl.measurementStart": "The controls fire this event on DistanceMeasurementsPlugin, which gen-types/ types.",
+    "DistanceMeasurementsControl.measurementEnd": "The controls fire this event on DistanceMeasurementsPlugin, which gen-types/ types.",
+    "DistanceMeasurementsControl.measurementCancel": "The controls fire this event on DistanceMeasurementsPlugin, which gen-types/ types."
+  },
+  "eventsDifferent": {
+    "Scene.rendering": "Scene.js sets sceneId to the scene ID, which is a string or a number.",
+    "Scene.rendered": "Scene.js sets sceneId to the scene ID, which is a string or a number.",
+    "Scene.objectVisibility": "Scene.js passes the Entity. Most entities are SceneModelEntity objects, which the union in types/ does not include.",
+    "Scene.objectXRayed": "Scene.js passes the Entity. Most entities are SceneModelEntity objects, which the union in types/ does not include.",
+    "Scene.objectSelected": "Scene.js passes the Entity. Most entities are SceneModelEntity objects, which the union in types/ does not include.",
+    "Scene.tick": "core.js fires sceneId, not sceneID.",
+    "CameraControl.rightClick": "TouchPickHandler.js fires rightClick on a long touch, with a TouchEvent.",
+    "AngleMeasurementsPlugin.contextMenu": "AngleMeasurementsPlugin.js fires contextMenu with an object (plugin, angleMeasurement, measurement, event), not with the measurement.",
+    "DistanceMeasurementsPlugin.mouseOver": "DistanceMeasurementsPlugin.js fires distanceMeasurement, not angleMeasurement.",
+    "DistanceMeasurementsPlugin.mouseLeave": "DistanceMeasurementsPlugin.js fires distanceMeasurement, not angleMeasurement."
+  },
+  "heritage": {
+    "SceneModel": "gen-types/ states that SceneModel implements Omit<Entity, ...>, which lists the Entity members that SceneModel does not have. types/ states no relation. The clause has no effect on assignability for users.",
+    "SceneModelEntity": "types/ states implements Entity and declares parent, origin, castsShadow, receivesShadow and destroy to satisfy it. SceneModelEntity.js has none of them (see membersMissing). gen-types/ states implements Omit<Entity, ...> without them."
+  }
+}

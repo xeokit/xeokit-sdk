@@ -1,5 +1,21 @@
 import {utils} from '../../utils.js';
 import {K3D} from '../../libs/k3d.js';
+/** @import { Scene } from '../../scene/Scene.js' */
+
+/**
+ * @typedef {Object} load3DSGeometryConfiguration
+ * @property {String} [src] Path to 3DS file.
+ */
+
+/**
+ * @typedef {Object} Geometry3DSData
+ * @property {String} [src] Path to the 3DS file.
+ * @property {String} primitive Primitive type, always "triangles".
+ * @property {Number[]} positions Vertex positions.
+ * @property {Number[]|null} normals Vertex normals, always null.
+ * @property {Number[]} uv Vertex UVs.
+ * @property {Number[]} indices Indices.
+ */
 
 /**
  * @desc Loads {@link Geometry} from 3DS.
@@ -48,9 +64,8 @@ import {K3D} from '../../libs/k3d.js';
  *
  * @function load3DSGeometry
  * @param {Scene} scene Scene we're loading the geometry for.
- * @param {*} cfg Configs, also added to the result object.
- * @param {String} [cfg.src]  Path to 3DS file.
- * @returns {Object} Configuration to pass into a {@link Geometry} constructor, containing geometry arrays loaded from the OBJ file.
+ * @param {load3DSGeometryConfiguration} [cfg] Configs, also added to the result object.
+ * @returns {Promise<Geometry3DSData>} Configuration to pass into a {@link Geometry} constructor, containing geometry arrays loaded from the OBJ file.
  */
 function load3DSGeometry(scene, cfg = {}) {
 

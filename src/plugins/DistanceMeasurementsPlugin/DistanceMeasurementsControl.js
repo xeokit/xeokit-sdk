@@ -1,10 +1,20 @@
 import {Component} from "../../viewer/scene/Component.js";
+/** @import { DistanceMeasurement } from "./DistanceMeasurement.js" */
+
+/**
+ * Events that a {@link DistanceMeasurementsControl} fires. Each property is an event name. The type of the property is the type of the value that the event passes to its callbacks.
+ *
+ * @typedef {Object} DistanceMeasurementsControlEvents
+ * @property {Boolean} activated Fired when the control is activated or deactivated. The value is the new state.
+ */
 
 /**
  * Creates {@link DistanceMeasurement}s in a {@link DistanceMeasurementsPlugin} from user input.
  *
  * @interface
  * @abstract
+ *
+ * @extends {Component<DistanceMeasurementsControlEvents>}
  */
 export class DistanceMeasurementsControl extends Component {
 

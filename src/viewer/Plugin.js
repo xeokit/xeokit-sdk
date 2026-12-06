@@ -1,8 +1,12 @@
 import {Map} from "./scene/utils/Map.js";
 import {core} from "./scene/core.js";
+/** @import { Viewer } from "./Viewer.js" */
 
 /**
  @desc Base class for {@link Viewer} plugin classes.
+
+ @template {Object} [Events={}] The events that this plugin fires. Each property is an event name. The type of the property is the type of the value that the event passes to its callbacks.
+ A subclass sets them with an "@extends" tag, for example ````@extends {Plugin<AnnotationsPluginEvents>}````.
  */
 class Plugin {
 
@@ -41,7 +45,7 @@ class Plugin {
 
     /**
      * Schedule a task to perform on the next browser interval
-     * @param task
+     * @param {Function} task
      */
     scheduleTask(task) {
         core.scheduleTask(task, null);
@@ -91,8 +95,9 @@ class Plugin {
      *
      * The callback is be called with this Plugin as scope.
      *
-     * @param {String} event The event
-     * @param {Function} callback Called fired on the event
+     * @template {keyof Events | (string & {})} K
+     * @param {K} event The event
+     * @param {(value: K extends keyof Events ? Events[K] : any) => void} callback Called fired on the event
      * @param {Object} [scope=this] Scope for the callback
      * @return {String} Handle to the subscription, which may be used to unsubscribe with {@link #off}.
      */
@@ -162,8 +167,9 @@ class Plugin {
      *
      * This is equivalent to calling {@link Plugin#on}, and then calling {@link Plugin#off} inside the callback function.
      *
-     * @param {String} event Data event to listen to
-     * @param {Function} callback Called when fresh data is available at the event
+     * @template {keyof Events | (string & {})} K
+     * @param {K} event Data event to listen to
+     * @param {(value: K extends keyof Events ? Events[K] : any) => void} callback Called when fresh data is available at the event
      * @param {Object} [scope=this] Scope for the callback
      */
     once(event, callback, scope) {

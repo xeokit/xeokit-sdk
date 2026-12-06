@@ -1,6 +1,7 @@
 import {math} from '../math/math.js';
 import {Component} from '../Component.js';
 import {RenderState} from '../webgl/RenderState.js';
+/** @import { Camera } from "./Camera.js" */
 
 /**
  * @desc Defines its {@link Camera}'s perspective projection using a field-of-view angle.

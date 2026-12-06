@@ -1,4 +1,14 @@
 import {utils} from '../../utils.js';
+/** @import { ReadableGeometryConfiguration } from "../ReadableGeometry.js" */
+
+/**
+ * @typedef {Object} buildBoxGeometryConfiguration
+ * @property {String} [id] Optional ID, unique among all components in the parent {@link Scene}, generated automatically when omitted.
+ * @property {Number[]} [center]  3D point indicating the center position.
+ * @property {Number} [xSize=1.0]  Half-size on the X-axis.
+ * @property {Number} [ySize=1.0]  Half-size on the Y-axis.
+ * @property {Number} [zSize=1.0]  Half-size on the Z-axis.
+ */
 
 /**
  * @desc Creates box-shaped {@link Geometry}.
@@ -36,13 +46,8 @@ import {utils} from '../../utils.js';
  * ````
  *
  * @function buildBoxGeometry
- * @param {*} [cfg] Configs
- * @param {String} [cfg.id] Optional ID, unique among all components in the parent {@link Scene}, generated automatically when omitted.
- * @param {Number[]} [cfg.center]  3D point indicating the center position.
- * @param {Number} [cfg.xSize=1.0]  Half-size on the X-axis.
- * @param {Number} [cfg.ySize=1.0]  Half-size on the Y-axis.
- * @param {Number} [cfg.zSize=1.0]  Half-size on the Z-axis.
- * @returns {Object} Configuration for a {@link Geometry} subtype.
+ * @param {buildBoxGeometryConfiguration} [cfg] Configs
+ * @returns {ReadableGeometryConfiguration} Configuration for a {@link Geometry} subtype.
  */
 function buildBoxGeometry(cfg = {}) {
 

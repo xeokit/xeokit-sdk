@@ -1,5 +1,6 @@
 import {math} from "../math/math.js";
 import {utils} from "../utils.js";
+/** @import { Scene } from "../scene/Scene.js" */
 
 const color = math.vec3();
 
@@ -119,7 +120,6 @@ class ObjectsMemento {
      *
      * @param {Scene} scene The scene.
      * @param {Object} [mask] Masks what state gets saved. Saves all state when not supplied.
-     * @param {boolean} [mask.visible] Saves {@link Entity#visible} values when ````true````.
      * @param {boolean} [mask.visible] Saves {@link Entity#visible} values when ````true````.
      * @param {boolean} [mask.edges] Saves {@link Entity#edges} values when ````true````.
      * @param {boolean} [mask.xrayed] Saves {@link Entity#xrayed} values when ````true````.

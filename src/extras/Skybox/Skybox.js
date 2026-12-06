@@ -6,10 +6,11 @@ import {
     ReadableGeometry,
     Texture
 } from "../../viewer/index.js";
+/** @import { Component } from "../../viewer/scene/Component.js" */
 
 /**
  * @param {Component} scene 
- * @param {*} [cfg]  Texture configuration
+ * @param {Object} [cfg]  Texture configuration
  * @param {String[]} [cfg.src=null] Path to 6 images
  * @param {Number} [cfg.encoding=LinearEncoding] Texture encoding format.  See the {@link Texture#encoding} property for more info.
  */

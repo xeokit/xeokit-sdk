@@ -1,4 +1,14 @@
 import {utils} from '../../utils.js';
+/** @import { ReadableGeometryConfiguration } from "../ReadableGeometry.js" */
+
+/**
+ * @typedef {Object} buildSphereGeometryConfiguration
+ * @property {String} [id] Optional ID for the {@link Geometry}, unique among all components in the parent {@link Scene}, generated automatically when omitted.
+ * @property {Number[]} [center]  3D point indicating the center position.
+ * @property {Number} [radius=1]  Radius.
+ * @property {Number} [heightSegments=24] Number of latitudinal bands.
+ * @property {Number} [widthSegments=18] Number of longitudinal bands.
+ */
 
 /**
  * @desc Creates a sphere-shaped {@link Geometry}.
@@ -36,13 +46,8 @@ import {utils} from '../../utils.js';
  * ````
  *
  * @function buildSphereGeometry
- * @param {*} [cfg] Configs
- * @param {String} [cfg.id] Optional ID for the {@link Geometry}, unique among all components in the parent {@link Scene}, generated automatically when omitted.
- * @param {Number[]} [cfg.center]  3D point indicating the center position.
- * @param {Number} [cfg.radius=1]  Radius.
- * @param {Number} [cfg.heightSegments=24] Number of latitudinal bands.
- * @param  {Number} [cfg.widthSegments=18] Number of longitudinal bands.
- * @returns {Object} Configuration for a {@link Geometry} subtype.
+ * @param {buildSphereGeometryConfiguration} [cfg] Configs
+ * @returns {ReadableGeometryConfiguration} Configuration for a {@link Geometry} subtype.
  */
 function buildSphereGeometry(cfg = {}) {
 

@@ -7,6 +7,10 @@
 import {math} from '../math/math.js';
 import {createRTCViewMat} from '../math/rtcCoords.js';
 import {Component} from '../Component.js';
+import {Node} from '../nodes/Node.js';
+import {Geometry} from '../geometry/Geometry.js';
+import {Material} from '../materials/Material.js';
+import {EmphasisMaterial} from '../materials/EmphasisMaterial.js';
 import {RenderState} from '../webgl/RenderState.js';
 import {createProgramVariablesState} from '../webgl/WebGLRenderer.js';
 import {DrawShaderSource} from "./draw/DrawShaderSource.js";
@@ -21,6 +25,8 @@ import {geometryCompressionUtils} from '../math/geometryCompressionUtils.js';
 import {RenderFlags} from "../webgl/RenderFlags.js";
 import {stats} from '../stats.js';
 import {Map} from "../utils/Map.js";
+/** @import { EdgeMaterial } from "../materials/EdgeMaterial.js" */
+/** @import { Entity } from "../Entity.js" */
 
 const obb = math.OBB3();
 const angleAxis = math.vec4();
@@ -182,49 +188,56 @@ const renderersCache = { };
  * @implements {Entity}
  * @implements {Drawable}
  */
+
+/**
+ * @typedef {Object} MeshConfiguration
+ * @property {String} [id] Optional ID, unique among all components in the parent scene, generated automatically when omitted.
+ * @property {String} [originalSystemId] ID of the corresponding object within the originating system, if any.
+ * @property {Boolean} [isModel] Specify ````true```` if this Mesh represents a model, in which case the Mesh will be registered by {@link Mesh#id} in {@link Scene#models} and may also have a corresponding {@link MetaModel} with matching {@link MetaModel#id}, registered by that ID in {@link MetaScene#metaModels}.
+ * @property {Boolean} [isObject] Specify ````true```` if this Mesh represents an object, in which case the Mesh will be registered by {@link Mesh#id} in {@link Scene#objects} and may also have a corresponding {@link MetaObject} with matching {@link MetaObject#id}, registered by that ID in {@link MetaScene#metaObjects}.
+ * @property {Node} [parent] The parent Node.
+ * @property {Number[]} [origin] World-space origin for this Mesh. When this is given, then ````matrix````, ````position```` and ````geometry```` are all assumed to be relative to this center.
+ * @property {Number[]} [rtcCenter] Deprecated - renamed to ````origin````.
+ * @property {Number[]} [position=[0,0,0]] 3D position of this Mesh, relative to ````origin````.
+ * @property {Number[]} [scale=[1,1,1]] Local scale.
+ * @property {Number[]} [rotation=[0,0,0]] Local rotation, as Euler angles given in degrees, for each of the X, Y and Z axis.
+ * @property {Number[]} [matrix=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]] Local modelling transform matrix. Overrides the position, scale and rotation parameters.
+ * @property {Number[]} [offset=[0,0,0]] World-space 3D translation offset. Translates the Mesh in World space, after modelling transforms.
+ * @property {Boolean} [occluder=true] Indicates if the Mesh is able to occlude {@link Marker}s.
+ * @property {Boolean} [visible=true] Indicates if the Mesh is initially visible.
+ * @property {Boolean} [culled=false] Indicates if the Mesh is initially culled from view.
+ * @property {Boolean} [pickable=true] Indicates if the Mesh is initially pickable.
+ * @property {Boolean} [clippable=true] Indicates if the Mesh is initially clippable.
+ * @property {Boolean} [collidable=true] Indicates if the Mesh is initially included in boundary calculations.
+ * @property {Boolean} [castsShadow=true] Indicates if the Mesh initially casts shadows.
+ * @property {Boolean} [receivesShadow=true] Indicates if the Mesh initially receives shadows.
+ * @property {Boolean} [xrayed=false] Indicates if the Mesh is initially xrayed.
+ * @property {Boolean} [highlighted=false] Indicates if the Mesh is initially highlighted.
+ * @property {Boolean} [selected=false] Indicates if the Mesh is initially selected.
+ * @property {Boolean} [edges=false] Indicates if the Mesh's edges are initially emphasized.
+ * @property {Boolean} [background=false] Indicates if the Mesh should act as background, e.g., it can be used for a skybox.
+ * @property {Number[]} [colorize=[1.0,1.0,1.0]] Mesh's initial RGB colorize color, multiplies by the rendered fragment colors.
+ * @property {Number} [opacity=1.0] Mesh's initial opacity factor, multiplies by the rendered fragment alpha.
+ * @property {"none" | "spherical" | "cylindrical"} [billboard="none"] Mesh's billboarding behaviour. Options are "none" for no billboarding, "spherical" to always directly face {@link Camera.eye}, rotating both vertically and horizontally, or "cylindrical" to face the {@link Camera#eye} while rotating only about its vertically axis (use that mode for things like trees on a landscape).
+ * @property {Geometry} [geometry] {@link Geometry} to define the shape of this Mesh. Inherits {@link Scene#geometry} by default.
+ * @property {Material} [material] {@link Material} to define the normal rendered appearance for this Mesh. Inherits {@link Scene#material} by default.
+ * @property {EmphasisMaterial} [xrayMaterial] {@link EmphasisMaterial} to define the xrayed appearance for this Mesh. Inherits {@link Scene#xrayMaterial} by default.
+ * @property {EmphasisMaterial} [highlightMaterial] {@link EmphasisMaterial} to define the xrayed appearance for this Mesh. Inherits {@link Scene#highlightMaterial} by default.
+ * @property {EmphasisMaterial} [selectedMaterial] {@link EmphasisMaterial} to define the selected appearance for this Mesh. Inherits {@link Scene#selectedMaterial} by default.
+ * @property {EmphasisMaterial} [edgeMaterial] {@link EdgeMaterial} to define the appearance of enhanced edges for this Mesh. Inherits {@link Scene#edgeMaterial} by default.
+ * @property {Number} [renderOrder=0] Specifies the rendering order for this Mesh. This is used to control the order in which
+ * Meshes are drawn when they have transparent objects, to give control over the order in which those objects are blended within the transparent
+ * render pass.
+ */
+/**
+ * @implements {Omit<Entity, "parent" | "origin" | "model" | "getEachVertex" | "getGeometryData" | "volume" | "surfaceArea">} The {@link Entity} members that Mesh does not have, or has with another type, are left out.
+ */
 export class Mesh extends Component {
 
     /**
      * @constructor
      * @param {Component} owner Owner component. When destroyed, the owner will destroy this component as well.
-     * @param {*} [cfg] Configs
-     * @param {String} [cfg.id] Optional ID, unique among all components in the parent scene, generated automatically when omitted.
-     * @param {String} [cfg.originalSystemId] ID of the corresponding object within the originating system, if any.
-     * @param {Boolean} [cfg.isModel] Specify ````true```` if this Mesh represents a model, in which case the Mesh will be registered by {@link Mesh#id} in {@link Scene#models} and may also have a corresponding {@link MetaModel} with matching {@link MetaModel#id}, registered by that ID in {@link MetaScene#metaModels}.
-     * @param {Boolean} [cfg.isObject] Specify ````true```` if this Mesh represents an object, in which case the Mesh will be registered by {@link Mesh#id} in {@link Scene#objects} and may also have a corresponding {@link MetaObject} with matching {@link MetaObject#id}, registered by that ID in {@link MetaScene#metaObjects}.
-     * @param {Node} [cfg.parent] The parent Node.
-     * @param {Number[]} [cfg.origin] World-space origin for this Mesh. When this is given, then ````matrix````, ````position```` and ````geometry```` are all assumed to be relative to this center.
-     * @param {Number[]} [cfg.rtcCenter] Deprecated - renamed to ````origin````.
-     * @param {Number[]} [cfg.position=[0,0,0]] 3D position of this Mesh, relative to ````origin````.
-     * @param {Number[]} [cfg.scale=[1,1,1]] Local scale.
-     * @param {Number[]} [cfg.rotation=[0,0,0]] Local rotation, as Euler angles given in degrees, for each of the X, Y and Z axis.
-     * @param {Number[]} [cfg.matrix=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]] Local modelling transform matrix. Overrides the position, scale and rotation parameters.
-     * @param {Number[]} [cfg.offset=[0,0,0]] World-space 3D translation offset. Translates the Mesh in World space, after modelling transforms.
-     * @param {Boolean} [cfg.occluder=true] Indicates if the Mesh is able to occlude {@link Marker}s.
-     * @param {Boolean} [cfg.visible=true] Indicates if the Mesh is initially visible.
-     * @param {Boolean} [cfg.culled=false] Indicates if the Mesh is initially culled from view.
-     * @param {Boolean} [cfg.pickable=true] Indicates if the Mesh is initially pickable.
-     * @param {Boolean} [cfg.clippable=true] Indicates if the Mesh is initially clippable.
-     * @param {Boolean} [cfg.collidable=true] Indicates if the Mesh is initially included in boundary calculations.
-     * @param {Boolean} [cfg.castsShadow=true] Indicates if the Mesh initially casts shadows.
-     * @param {Boolean} [cfg.receivesShadow=true]  Indicates if the Mesh initially receives shadows.
-     * @param {Boolean} [cfg.xrayed=false] Indicates if the Mesh is initially xrayed.
-     * @param {Boolean} [cfg.highlighted=false] Indicates if the Mesh is initially highlighted.
-     * @param {Boolean} [cfg.selected=false] Indicates if the Mesh is initially selected.
-     * @param {Boolean} [cfg.edges=false] Indicates if the Mesh's edges are initially emphasized.
-     * @param {Boolean} [cfg.background=false] Indicates if the Mesh should act as background, e.g., it can be used for a skybox.
-     * @param {Number[]} [cfg.colorize=[1.0,1.0,1.0]] Mesh's initial RGB colorize color, multiplies by the rendered fragment colors.
-     * @param {Number} [cfg.opacity=1.0] Mesh's initial opacity factor, multiplies by the rendered fragment alpha.
-     * @param {String} [cfg.billboard="none"] Mesh's billboarding behaviour. Options are "none" for no billboarding, "spherical" to always directly face {@link Camera.eye}, rotating both vertically and horizontally, or "cylindrical" to face the {@link Camera#eye} while rotating only about its vertically axis (use that mode for things like trees on a landscape).
-     * @param {Geometry} [cfg.geometry] {@link Geometry} to define the shape of this Mesh. Inherits {@link Scene#geometry} by default.
-     * @param {Material} [cfg.material] {@link Material} to define the normal rendered appearance for this Mesh. Inherits {@link Scene#material} by default.
-     * @param {EmphasisMaterial} [cfg.xrayMaterial] {@link EmphasisMaterial} to define the xrayed appearance for this Mesh. Inherits {@link Scene#xrayMaterial} by default.
-     * @param {EmphasisMaterial} [cfg.highlightMaterial] {@link EmphasisMaterial} to define the xrayed appearance for this Mesh. Inherits {@link Scene#highlightMaterial} by default.
-     * @param {EmphasisMaterial} [cfg.selectedMaterial] {@link EmphasisMaterial} to define the selected appearance for this Mesh. Inherits {@link Scene#selectedMaterial} by default.
-     * @param {EmphasisMaterial} [cfg.edgeMaterial] {@link EdgeMaterial} to define the appearance of enhanced edges for this Mesh. Inherits {@link Scene#edgeMaterial} by default.
-     * @param {Number} [cfg.renderOrder=0] Specifies the rendering order for this mESH. This is used to control the order in which
-     * mESHES are drawn when they have transparent objects, to give control over the order in which those objects are blended within the transparent
-     * render pass.
+     * @param {MeshConfiguration} [cfg] Configs
      */
     constructor(owner, cfg = {}) {
 
@@ -258,7 +271,7 @@ export class Mesh extends Component {
             edges: false,
             stationary: !!cfg.stationary,
             background: !!cfg.background,
-            billboard: this._checkBillboard(cfg.billboard),
+            billboard: this.#checkBillboard(cfg.billboard),
             layer: null,
             colorize: null,
             pickID: this.scene._renderer.getPickID(this),
@@ -679,7 +692,7 @@ export class Mesh extends Component {
      */
     get worldNormalMatrix() {
         if (this._worldNormalMatrixDirty) {
-            this._buildWorldNormalMatrix();
+            this.#buildWorldNormalMatrix();
         }
         return this._worldNormalMatrix;
     }
@@ -1386,7 +1399,7 @@ export class Mesh extends Component {
         return this._edgeMaterial;
     }
 
-    _checkBillboard(value) {
+    #checkBillboard(value) {
         value = value || "none";
         if (value !== "spherical" && value !== "cylindrical" && value !== "none") {
             this.error("Unsupported value for 'billboard': " + value + " - accepted values are " +
@@ -1470,7 +1483,7 @@ export class Mesh extends Component {
         this._worldMatrixDirty = false;
     }
 
-    _buildWorldNormalMatrix() {
+    #buildWorldNormalMatrix() {
         if (this._worldMatrixDirty) {
             this._buildWorldMatrix();
         }
@@ -1530,6 +1543,7 @@ export class Mesh extends Component {
      *
      * @param {Number[]} axis Local axis about which to rotate.
      * @param {Number} angle Angle increment in degrees.
+     * @returns {Mesh} this
      */
     rotate(axis, angle) {
         angleAxis[0] = axis[0];
@@ -1550,6 +1564,7 @@ export class Mesh extends Component {
      *
      * @param {Number[]} axis Local axis about which to rotate.
      * @param {Number} angle Angle increment in degrees.
+     * @returns {Mesh} this
      */
     rotateOnWorldAxis(axis, angle) {
         angleAxis[0] = axis[0];
@@ -1566,6 +1581,7 @@ export class Mesh extends Component {
      * Rotates the Mesh about the local X-axis by the given increment.
      *
      * @param {Number} angle Angle increment in degrees.
+     * @returns {Mesh} this
      */
     rotateX(angle) {
         return this.rotate(xAxis, angle);
@@ -1575,6 +1591,7 @@ export class Mesh extends Component {
      * Rotates the Mesh about the local Y-axis by the given increment.
      *
      * @param {Number} angle Angle increment in degrees.
+     * @returns {Mesh} this
      */
     rotateY(angle) {
         return this.rotate(yAxis, angle);
@@ -1584,6 +1601,7 @@ export class Mesh extends Component {
      * Rotates the Mesh about the local Z-axis by the given increment.
      *
      * @param {Number} angle Angle increment in degrees.
+     * @returns {Mesh} this
      */
     rotateZ(angle) {
         return this.rotate(zAxis, angle);
@@ -1594,6 +1612,7 @@ export class Mesh extends Component {
      *
      * @param {Number[]} axis Normalized local space 3D vector along which to translate.
      * @param {Number} distance Distance to translate along  the vector.
+     * @returns {Mesh} this
      */
     translate(axis, distance) {
         math.vec3ApplyQuaternion(this.quaternion, axis, veca);
@@ -1613,6 +1632,7 @@ export class Mesh extends Component {
      * Translates the Mesh along the local X-axis by the given increment.
      *
      * @param {Number} distance Distance to translate along  the X-axis.
+     * @returns {Mesh} this
      */
     translateX(distance) {
         return this.translate(xAxis, distance);
@@ -1622,6 +1642,7 @@ export class Mesh extends Component {
      * Translates the Mesh along the local Y-axis by the given increment.
      *
      * @param {Number} distance Distance to translate along  the Y-axis.
+     * @returns {Mesh} this
      */
     translateY(distance) {
         return this.translate(yAxis, distance);
@@ -1631,6 +1652,7 @@ export class Mesh extends Component {
      * Translates the Mesh along the local Z-axis by the given increment.
      *
      * @param {Number} distance Distance to translate along  the Z-axis.
+     * @returns {Mesh} this
      */
     translateZ(distance) {
         return this.translate(zAxis, distance);
@@ -1657,20 +1679,20 @@ export class Mesh extends Component {
     /** @private */
     rebuildRenderFlags() {
         this.renderFlags.reset();
-        if (!this._getActiveSectionPlanes()) {
+        if (!this.#getActiveSectionPlanes()) {
             this.renderFlags.culled = true;
             return;
         }
         this.renderFlags.numLayers = 1;
         this.renderFlags.numVisibleLayers = 1;
         this.renderFlags.visibleLayers[0] = 0;
-        this._updateRenderFlags();
+        this.#updateRenderFlags();
     }
 
     /**
      * @private
      */
-    _updateRenderFlags() {
+    #updateRenderFlags() {
 
         const renderFlags = this.renderFlags;
         const state = this._state;
@@ -1742,7 +1764,7 @@ export class Mesh extends Component {
         }
     }
 
-    _getActiveSectionPlanes() {
+    #getActiveSectionPlanes() {
 
         if (this._state.clippable) {
 
@@ -1887,7 +1909,7 @@ export class Mesh extends Component {
 
     /**
      * @private
-     * @returns {PerformanceNode}
+     * @returns {Entity}
      */
     delegatePickedEntity() {
         return this;

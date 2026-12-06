@@ -1,6 +1,10 @@
 ## xeokit-sdk Changelog
 
 
+# Unreleased
+
+-  Export 22 classes from the package root. `types/` already declared them, but the bundle did not export them, so for example `import { Scene } from "@xeokit/xeokit-sdk"` gave `undefined` at runtime. The new exports are `Scene`, `Camera`, `CameraControl`, `CameraFlightAnimation`, `Entity`, `Viewport`, `Material`, `LinesMaterial`, `PointsMaterial`, `CubeTexture`, `MetaScene`, `MetaModel`, `MetaObject`, `Property`, `PropertySet`, `IFCObjectDefaults`, `VBOSceneModel`, `SceneModelEntity`, `SceneModelTexture`, `SceneModelTextureSet`, `Annotation` and `DistanceMeasurement`.
+
 # [v2.6.114](https://github.com/xeokit/xeokit-sdk/compare/v2.6.113...v2.6.114)
 
 ### 02 Sep 2026

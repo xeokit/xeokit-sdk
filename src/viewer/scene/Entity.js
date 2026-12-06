@@ -1,3 +1,5 @@
+/** @import { SceneModel } from "./model/SceneModel.js" */
+
 /**
  * @desc An abstract 3D scene element that can be individually shown, hidden, selected,
  * highlighted, xrayed, culled, picked, clipped and bounded.
@@ -97,9 +99,21 @@ class Entity {
     }
 
     /**
+     * The {@link SceneModel} that contains this Entity, if any.
+     *
+     * An Entity that a {@link SceneModel} creates returns that SceneModel. An Entity that is
+     * not part of a SceneModel, for example a {@link Mesh}, returns ````undefined````.
+     *
+     * @type {SceneModel}
+     * @abstract
+     */
+    get model() {
+    }
+
+    /**
      * Sets the 3D World-space origin for this Entity.
      *
-     * @type {Float64Array}
+     * @type {Number[]}
      * @abstract
      */
     set origin(origin) {
@@ -109,7 +123,7 @@ class Entity {
     /**
      * Gets the 3D World-space origin for this Entity.
      *
-     * @type {Float64Array}
+     * @type {Number[]}
      * @abstract
      */
     get origin() {
@@ -121,7 +135,7 @@ class Entity {
      * Represented by a six-element Float64Array containing the min/max extents of the
      * axis-aligned volume, ie. ````[xmin, ymin,zmin,xmax,ymax, zmax]````.
      *
-     * @type {Float64Array}
+     * @type {Number[]}
      * @abstract
      */
     get aabb() {
@@ -493,8 +507,29 @@ class Entity {
 
     /**
      * Gets the complete geometry of this entity.
+     *
+     * @returns {{indices: Number[], positions: Number[]}}
+     * @abstract
      */
     getGeometryData() {
+    }
+
+    /**
+     * Gets volume of the entity.
+     *
+     * @type {Number}
+     * @abstract
+     */
+    get volume() {
+    }
+
+    /**
+     * Gets surface area of the entity.
+     *
+     * @type {Number}
+     * @abstract
+     */
+    get surfaceArea() {
     }
 
     /**
