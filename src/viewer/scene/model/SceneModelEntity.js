@@ -4,6 +4,7 @@ import { Material } from '../materials/Material.js';
 /** @import { SceneModel } from './SceneModel.js' */
 /** @import { SceneModelMesh } from './SceneModelMesh.js' */
 /** @import { Scene } from '../scene/Scene.js' */
+/** @import { Entity } from "../Entity.js" */
 
 const tempFloatRGB = new Float32Array([0, 0, 0]);
 const tempIntRGB = new Uint16Array([0, 0, 0]);
@@ -17,7 +18,7 @@ const tempOBB3a = math.OBB3();
  * * Stored by ID in {@link SceneModel#entities}
  * * Has one or more {@link SceneModelMesh}es
  *
- * @implements {Entity}
+ * @implements {Omit<Entity, "parent" | "origin" | "castsShadow" | "receivesShadow" | "destroy">} The {@link Entity} members that this class does not have are left out.
  */
 export class SceneModelEntity {
 

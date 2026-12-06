@@ -1,10 +1,20 @@
 import {Component} from "../../viewer/scene/Component.js";
+/** @import { AngleMeasurement } from "./AngleMeasurement.js" */
+
+/**
+ * Events that an {@link AngleMeasurementsControl} fires. Each property is an event name. The type of the property is the type of the value that the event passes to its callbacks.
+ *
+ * @typedef {Object} AngleMeasurementsControlEvents
+ * @property {Boolean} activated Fired when the control is activated or deactivated. The value is the new state.
+ */
 
 /**
  * Creates {@link AngleMeasurement}s in an {@link AngleMeasurementsPlugin} from user input.
  *
  * @interface
  * @abstract
+ *
+ * @extends {Component<AngleMeasurementsControlEvents>}
  */
 export class AngleMeasurementsControl extends Component {
 

@@ -5,6 +5,14 @@ import {PropertySet} from "./PropertySet.js";
 /** @import { Scene } from "../scene/scene/Scene.js" */
 
 /**
+ * Events that a {@link MetaScene} fires. Each property is an event name. The type of the property is the type of the value that the event passes to its callbacks.
+ *
+ * @typedef {Object} MetaSceneEvents
+ * @property {String} metaModelCreated Fired when a {@link MetaModel} is created. The value is the ID of the MetaModel.
+ * @property {String} metaModelDestroyed Fired when a {@link MetaModel} is destroyed. The value is the ID of the MetaModel.
+ */
+
+/**
  * @desc Metadata corresponding to a {@link Scene}.
  *
  * * Located in {@link Viewer#metaScene}.
@@ -77,8 +85,9 @@ class MetaScene {
     /**
      * Subscribes to an event fired at this Viewer.
      *
-     * @param {String} event The event
-     * @param {function(*): void} callback Callback fired on the event
+     * @template {keyof MetaSceneEvents | (string & {})} K
+     * @param {K} event The event
+     * @param {(value: K extends keyof MetaSceneEvents ? MetaSceneEvents[K] : any) => void} callback Callback fired on the event
      */
     on(event, callback) {
         let subs = this._eventSubs[event];

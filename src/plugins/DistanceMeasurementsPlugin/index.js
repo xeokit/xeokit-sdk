@@ -7,6 +7,7 @@ export * from "./DistanceMeasurementsTouchControl.js";
 import {Component} from "../../viewer/scene/Component.js";
 import {math} from "../../viewer/scene/math/math.js";
 import {activateDraggableDots} from "../lib/ui/index.js";
+/** @import { DistanceMeasurement } from "./DistanceMeasurement.js" */
 
 export class DistanceMeasurementEditControl extends Component {
 

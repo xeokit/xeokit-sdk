@@ -1,6 +1,7 @@
 import {Component} from '../Component.js';
 import {RenderState} from '../webgl/RenderState.js';
 import {math} from '../math/math.js';
+/** @import { Camera } from "./Camera.js" */
 
 /**
  * @desc Defines its {@link Camera}'s orthographic projection as a box-shaped view volume.

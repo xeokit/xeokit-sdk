@@ -1,4 +1,5 @@
 import {utils} from '../../utils.js';
+/** @import { ReadableGeometryConfiguration } from "../ReadableGeometry.js" */
 
 /**
  * @typedef {Object} buildBoxGeometryConfiguration
@@ -46,7 +47,7 @@ import {utils} from '../../utils.js';
  *
  * @function buildBoxGeometry
  * @param {buildBoxGeometryConfiguration} [cfg] Configs
- * @returns {Object} Configuration for a {@link Geometry} subtype.
+ * @returns {ReadableGeometryConfiguration} Configuration for a {@link Geometry} subtype.
  */
 function buildBoxGeometry(cfg = {}) {
 

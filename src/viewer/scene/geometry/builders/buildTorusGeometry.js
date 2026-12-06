@@ -1,5 +1,6 @@
 import {utils} from "../../utils.js";
 import {math} from '../../math/math.js';
+/** @import { ReadableGeometryConfiguration } from "../ReadableGeometry.js" */
 
 /**
  * @typedef {Object} buildTorusGeometryConfiguration
@@ -50,7 +51,7 @@ import {math} from '../../math/math.js';
  *
  * @function buildTorusGeometry
  * @param {buildTorusGeometryConfiguration} [cfg] Configs
- * @returns {Object} Configuration for a {@link Geometry} subtype.
+ * @returns {ReadableGeometryConfiguration} Configuration for a {@link Geometry} subtype.
  */
 function buildTorusGeometry(cfg = {}) {
 

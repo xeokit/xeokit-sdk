@@ -1,4 +1,5 @@
 import {utils} from "../../utils.js";
+/** @import { ReadableGeometryConfiguration } from "../ReadableGeometry.js" */
 
 const letters = {
     ' ': {width: 16, points: []},
@@ -1619,7 +1620,7 @@ const letters = {
  *
  * @function buildVectorTextGeometry
  * @param {buildVectorTextGeometryConfiguration} [cfg] Configs
- * @returns {Object} Configuration for a {@link Geometry} subtype.
+ * @returns {ReadableGeometryConfiguration} Configuration for a {@link Geometry} subtype.
  */
 function buildVectorTextGeometry(cfg = {}) {
 

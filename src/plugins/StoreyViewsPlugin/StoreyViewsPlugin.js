@@ -238,6 +238,16 @@ const EMPTY_IMAGE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAA
  * @property {String} [id="StoreyViews"] Optional ID for this plugin, so that we can find it within {@link Viewer#plugins}.
  * @property {Boolean} [fitStoreyMaps=false] If enabled, the elements of each floor map image will be proportionally resized to encompass the entire image. This leads to varying scales among different floor map images. If disabled, each floor map image will display the model's extents, ensuring a consistent scale across all images.
  */
+/**
+ * Events that a {@link StoreyViewsPlugin} fires. Each property is an event name. The type of the property is the type of the value that the event passes to its callbacks.
+ *
+ * @typedef {Object} StoreyViewsPluginEvents
+ * @property {Object<string, Storey>} storeys Fired when the storeys change. The value is the map of {@link Storey}s, by storey ID.
+ */
+
+/**
+ * @extends {Plugin<StoreyViewsPluginEvents>}
+ */
 class StoreyViewsPlugin extends Plugin {
 
     /**

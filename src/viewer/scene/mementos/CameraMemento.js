@@ -1,4 +1,5 @@
 import {math} from "../math/math.js";
+/** @import { Scene } from "../scene/Scene.js" */
 
 /**
  * @desc Saves and restores the state of a {@link Scene}'s {@link Camera}.

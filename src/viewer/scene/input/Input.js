@@ -2,6 +2,27 @@ import {Component} from '../Component.js';
 import {math} from '../math/math.js';
 
 /**
+ * Events that an {@link Input} fires. Each property is an event name. The type of the property is the type of the value that the event passes to its callbacks.
+ *
+ * @typedef {Object} InputEvents
+ * @property {Number[]} mousedown Fired when a mouse button is pressed over the canvas. The value is the canvas position.
+ * @property {Number[]} mouseup Fired when a mouse button is released over the canvas. The value is the canvas position.
+ * @property {Number[]} mouseclicked Fired when the mouse is clicked over the canvas. The value is the canvas position.
+ * @property {Number[]} click Fired on a click over the canvas. The value is the canvas position.
+ * @property {Number[]} dblclick Fired on a double click over the canvas. The value is the canvas position.
+ * @property {Number[]} mousemove Fired when the mouse moves over the canvas. The value is the canvas position.
+ * @property {Number[]} mouseenter Fired when the mouse enters the canvas. The value is the canvas position.
+ * @property {Number[]} mouseleave Fired when the mouse leaves the canvas. The value is the canvas position.
+ * @property {Number[]} contextmenu Fired on a context menu event over the canvas. The value is the canvas position.
+ * @property {Number} mousewheel Fired when the mouse wheel turns over the canvas. The value is the wheel delta.
+ * @property {Number} keydown Fired when a key is pressed. The value is the key code.
+ * @property {Number} keyup Fired when a key is released. The value is the key code.
+ * @property {[Number, Number[]]} touchstart Fired when a touch starts. The value is the touch identifier and the canvas position.
+ * @property {[Number, Number[]]} touchend Fired when a touch ends. The value is the touch identifier and the canvas position.
+ * @property {Boolean} enabled Fired when {@link Input#setEnabled} changes the state. The value is the new state.
+ */
+
+/**
  * @desc Meditates mouse, touch and keyboard events for various interaction controls.
  *
  * Ordinarily, you would only use this component as a utility to help manage input events and state for your
@@ -135,6 +156,8 @@ import {math} from '../math/math.js';
  * ````javascript
  * myViewer.scene.input.setKeyboardEnabled(true)
  * ````
+ *
+ * @extends {Component<InputEvents>}
  */
 class Input extends Component {
 

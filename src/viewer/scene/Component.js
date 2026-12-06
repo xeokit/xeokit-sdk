@@ -1,6 +1,15 @@
 import {core} from "./core.js";
 import {utils} from './utils.js';
 import {Map} from "./utils/Map.js";
+/** @import { Viewer } from "../Viewer.js" */
+/** @import { Scene } from "./scene/Scene.js" */
+
+/**
+ * Events that every {@link Component} fires. Each property is an event name. The type of the property is the type of the value that the event passes to its callbacks.
+ *
+ * @typedef {Object} ComponentEvents
+ * @property {true} destroyed Fired when the component is destroyed. The value is ````true````.
+ */
 
 /**
  * @desc Base class for all xeokit components.
@@ -117,11 +126,19 @@ import {Map} from "./utils/Map.js";
  * ````javascript
  * material.destroy();
  * ````
+ *
+ * @template {Object} [Events={}] The events that this component fires. Each property is an event name. The type of the property is the type of the value that the event passes to its callbacks.
+ * A subclass sets them with an "@extends" tag, for example ````@extends {Component<SceneEvents>}````.
  */
 class Component {
 
     /**
-     @private
+     * The type of this component, for example "Mesh".
+     *
+     * Protected, not private: {@link Bitmap} overrides it with a public property.
+     *
+     * @protected
+     * @type {String}
      */
     get type() {
         return "Component";
@@ -337,8 +354,9 @@ class Component {
      *
      * The callback is be called with this component as scope.
      *
-     * @param {String} event The event
-     * @param {Function} callback Called fired on the event
+     * @template {keyof Events | keyof ComponentEvents | (string & {})} K
+     * @param {K} event The event
+     * @param {(value: K extends keyof Events ? Events[K] : K extends keyof ComponentEvents ? ComponentEvents[K] : any) => void} callback Called fired on the event
      * @param {Object} [scope=this] Scope for the callback
      * @return {String} Handle to the subscription, which may be used to unsubscribe with {@link #off}.
      */
@@ -408,8 +426,9 @@ class Component {
      *
      * This is equivalent to calling {@link Component#on}, and then calling {@link Component#off} inside the callback function.
      *
-     * @param {String} event Data event to listen to
-     * @param {Function} callback Called when fresh data is available at the event
+     * @template {keyof Events | keyof ComponentEvents | (string & {})} K
+     * @param {K} event Data event to listen to
+     * @param {(value: K extends keyof Events ? Events[K] : K extends keyof ComponentEvents ? ComponentEvents[K] : any) => void} callback Called when fresh data is available at the event
      * @param {Object} [scope=this] Scope for the callback
      */
     once(event, callback, scope) {

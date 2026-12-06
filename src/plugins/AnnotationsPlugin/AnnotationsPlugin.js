@@ -3,6 +3,8 @@ import {Viewer} from "../../viewer/Viewer.js";
 import {Annotation} from "./Annotation.js";
 import {utils} from "../../viewer/scene/utils.js";
 import {math} from "../../viewer/scene/math/math.js";
+/** @import { Entity } from "../../viewer/scene/Entity.js" */
+/** @import { PickResult } from "../../viewer/scene/webgl/PickResult.js" */
 
 /**
  * {@link Viewer} plugin that creates {@link Annotation}s.
@@ -377,6 +379,21 @@ import {math} from "../../viewer/scene/math/math.js";
  * @property {{[key: string]: string | number}} [values={}] Map of default values to insert into the HTML templates for the marker and label.
  * @property {Number} [surfaceOffset=0.3] The amount by which each {@link Annotation} is offset from the surface of
  * its {@link Entity} when we create the Annotation by supplying a {@link PickResult} to {@link AnnotationsPlugin#createAnnotation}.
+ */
+/**
+ * Events that an {@link AnnotationsPlugin} fires. Each property is an event name. The type of the property is the type of the value that the event passes to its callbacks.
+ *
+ * @typedef {Object} AnnotationsPluginEvents
+ * @property {String} annotationCreated Fired when an {@link Annotation} is created. The value is the ID of the Annotation.
+ * @property {String} annotationDestroyed Fired when an {@link Annotation} is destroyed. The value is the ID of the Annotation.
+ * @property {Annotation} markerClicked Fired when the user clicks the marker of an {@link Annotation}.
+ * @property {Annotation} markerMouseEnter Fired when the mouse enters the marker of an {@link Annotation}.
+ * @property {Annotation} markerMouseLeave Fired when the mouse leaves the marker of an {@link Annotation}.
+ * @property {Annotation} contextmenu Fired when the user opens the context menu on the marker of an {@link Annotation}.
+ */
+
+/**
+ * @extends {Plugin<AnnotationsPluginEvents>}
  */
 class AnnotationsPlugin extends Plugin {
 

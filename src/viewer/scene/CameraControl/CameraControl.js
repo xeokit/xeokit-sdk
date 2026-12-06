@@ -15,10 +15,32 @@ import {utils} from "../utils.js";
 import {math} from "../math/math.js";
 import {TouchPickHandler} from "./lib/handlers/TouchPickHandler.js";
 /** @import { Material } from '../materials/Material.js' */
+/** @import { Entity } from "../Entity.js" */
+/** @import { PickResult } from "../webgl/PickResult.js" */
 
 const DEFAULT_SNAP_PICK_RADIUS = 30;
 const DEFAULT_SNAP_VERTEX = true;
 const DEFAULT_SNAP_EDGE = true;
+
+/**
+ * Events that a {@link CameraControl} fires. Each property is an event name. The type of the property is the type of the value that the event passes to its callbacks.
+ *
+ * @typedef {Object} CameraControlEvents
+ * @property {{event: (MouseEvent|TouchEvent), pagePos: Number[], canvasPos: Number[]}} rightClick Fired on a right click, or on a long touch.
+ * @property {PickResult} hover Fired when the pointer hovers over an {@link Entity}.
+ * @property {PickResult} hoverSurface Fired when the pointer hovers over the surface of an {@link Entity}.
+ * @property {PickResult} hoverSnapOrSurface Fired when the pointer hovers over a snapped vertex or edge, or over a surface.
+ * @property {{canvasPos: Number[], pointerPos: Number[]}} hoverSnapOrSurfaceOff Fired when the pointer stops hovering over a snapped vertex, edge or surface.
+ * @property {{canvasPos: Number[]}} hoverOff Fired when the pointer hovers over empty space.
+ * @property {PickResult} hoverEnter Fired when the pointer starts to hover over an {@link Entity}.
+ * @property {{entity: Entity}} hoverOut Fired when the pointer stops hovering over an {@link Entity}.
+ * @property {PickResult} picked Fired when an {@link Entity} is picked.
+ * @property {PickResult} pickedSurface Fired when the surface of an {@link Entity} is picked.
+ * @property {({canvasPos: Number[]}|undefined)} pickedNothing Fired when a pick hits nothing.
+ * @property {PickResult} doublePicked Fired when an {@link Entity} is double-picked.
+ * @property {PickResult} doublePickedSurface Fired when the surface of an {@link Entity} is double-picked.
+ * @property {({canvasPos: Number[]}|undefined)} doublePickedNothing Fired when a double-pick hits nothing.
+ */
 
 /**
  * @desc Controls the {@link Camera} with user input, and fires events when the user interacts with pickable {@link Entity}s.
@@ -548,6 +570,8 @@ const DEFAULT_SNAP_EDGE = true;
  * 
  * ## Special Mouse Actions
  * Use ````input.MOUSE_LEFT_BUTTON````, ````input.MOUSE_MIDDLE_BUTTON````, and ````input.MOUSE_RIGHT_BUTTON```` in combinations only for camera movements involving the mouse.
+ *
+ * @extends {Component<CameraControlEvents>}
  */
 class CameraControl extends Component {
 

@@ -45,11 +45,23 @@ const math = {
      */
     RADTODEG: 57.295779513,
 
+    /**
+     * Removes the model ID prefix from a globalized object ID.
+     * @param {String} modelId The model ID.
+     * @param {String} globalId The globalized object ID.
+     * @returns {String} The object ID without the model ID prefix.
+     */
     unglobalizeObjectId(modelId, globalId) {
         const idx = globalId.indexOf("#");
         return (idx === modelId.length && globalId.startsWith(modelId)) ? globalId.substring(idx + 1) : globalId;
     },
 
+    /**
+     * Prefixes an object ID with a model ID, as ````modelId#objectId````.
+     * @param {String} modelId The model ID.
+     * @param {String} objectId The object ID.
+     * @returns {String} The globalized object ID.
+     */
     globalizeObjectId(modelId, objectId) {
         return (modelId + "#" + objectId)
     },
@@ -72,7 +84,7 @@ const math = {
     /**
      * Returns a new, uninitialized two-element vector.
      * @method vec2
-     * @param [values] Initial values.
+     * @param {Number[]} [values] Initial values.
      * @static
      * @returns {Number[]}
      */
@@ -83,7 +95,7 @@ const math = {
     /**
      * Returns a new, uninitialized three-element vector.
      * @method vec3
-     * @param [values] Initial values.
+     * @param {Number[]} [values] Initial values.
      * @static
      * @returns {Number[]}
      */
@@ -94,7 +106,7 @@ const math = {
     /**
      * Returns a new, uninitialized four-element vector.
      * @method vec4
-     * @param [values] Initial values.
+     * @param {Number[]} [values] Initial values.
      * @static
      * @returns {Number[]}
      */
@@ -105,7 +117,7 @@ const math = {
     /**
      * Returns a new, uninitialized 3x3 matrix.
      * @method mat3
-     * @param [values] Initial values.
+     * @param {Number[]} [values] Initial values.
      * @static
      * @returns {Number[]}
      */
@@ -144,7 +156,7 @@ const math = {
     /**
      * Returns a new, uninitialized 4x4 matrix.
      * @method mat4
-     * @param [values] Initial values.
+     * @param {Number[]} [values] Initial values.
      * @static
      * @returns {Number[]}
      */
@@ -287,9 +299,9 @@ const math = {
      * Negates a three-element vector.
      * @method negateVec3
      * @static
-     * @param {Array(Number)} v Vector to negate
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, v otherwise
+     * @param {Number[]} v Vector to negate
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, v otherwise
      */
     negateVec3(v, dest) {
         if (!dest) {
@@ -305,9 +317,9 @@ const math = {
      * Negates a four-element vector.
      * @method negateVec4
      * @static
-     * @param {Array(Number)} v Vector to negate
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, v otherwise
+     * @param {Number[]} v Vector to negate
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, v otherwise
      */
     negateVec4(v, dest) {
         if (!dest) {
@@ -324,10 +336,10 @@ const math = {
      * Adds one four-element vector to another.
      * @method addVec4
      * @static
-     * @param {Array(Number)} u First vector
-     * @param {Array(Number)} v Second vector
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, u otherwise
+     * @param {Number[]} u First vector
+     * @param {Number[]} v Second vector
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, u otherwise
      */
     addVec4(u, v, dest) {
         if (!dest) {
@@ -344,10 +356,10 @@ const math = {
      * Adds a scalar value to each element of a four-element vector.
      * @method addVec4Scalar
      * @static
-     * @param {Array(Number)} v The vector
+     * @param {Number[]} v The vector
      * @param {Number} s The scalar
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, v otherwise
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, v otherwise
      */
     addVec4Scalar(v, s, dest) {
         if (!dest) {
@@ -364,10 +376,10 @@ const math = {
      * Adds one two-element vector to another.
      * @method addVec3
      * @static
-     * @param {Array(Number)} u First vector
-     * @param {Array(Number)} v Second vector
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, u otherwise
+     * @param {Number[]} u First vector
+     * @param {Number[]} v Second vector
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, u otherwise
      */
     addVec2(u, v, dest) {
         if (!dest) {
@@ -382,10 +394,10 @@ const math = {
      * Adds one three-element vector to another.
      * @method addVec3
      * @static
-     * @param {Array(Number)} u First vector
-     * @param {Array(Number)} v Second vector
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, u otherwise
+     * @param {Number[]} u First vector
+     * @param {Number[]} v Second vector
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, u otherwise
      */
     addVec3(u, v, dest) {
         if (!dest) {
@@ -401,10 +413,10 @@ const math = {
      * Adds a scalar value to each element of a three-element vector.
      * @method addVec4Scalar
      * @static
-     * @param {Array(Number)} v The vector
+     * @param {Number[]} v The vector
      * @param {Number} s The scalar
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, v otherwise
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, v otherwise
      */
     addVec3Scalar(v, s, dest) {
         if (!dest) {
@@ -420,10 +432,10 @@ const math = {
      * Subtracts one four-element vector from another.
      * @method subVec4
      * @static
-     * @param {Array(Number)} u First vector
-     * @param {Array(Number)} v Vector to subtract
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, u otherwise
+     * @param {Number[]} u First vector
+     * @param {Number[]} v Vector to subtract
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, u otherwise
      */
     subVec4(u, v, dest) {
         if (!dest) {
@@ -440,10 +452,10 @@ const math = {
      * Subtracts one three-element vector from another.
      * @method subVec3
      * @static
-     * @param {Array(Number)} u First vector
-     * @param {Array(Number)} v Vector to subtract
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, u otherwise
+     * @param {Number[]} u First vector
+     * @param {Number[]} v Vector to subtract
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, u otherwise
      */
     subVec3(u, v, dest) {
         if (!dest) {
@@ -459,10 +471,10 @@ const math = {
      * Subtracts one two-element vector from another.
      * @method subVec2
      * @static
-     * @param {Array(Number)} u First vector
-     * @param {Array(Number)} v Vector to subtract
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, u otherwise
+     * @param {Number[]} u First vector
+     * @param {Number[]} v Vector to subtract
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, u otherwise
      */
     subVec2(u, v, dest) {
         if (!dest) {
@@ -477,8 +489,8 @@ const math = {
      * Get the geometric mean of the vectors.
      * @method geometricMeanVec2
      * @static
-     * @param {...Array(Number)} vectors Vec2 to mean
-     * @return {Array(Number)} The geometric mean vec2
+     * @param {...Number[]} vectors Vec2 to mean
+     * @return {Number[]} The geometric mean vec2
      */
     geometricMeanVec2(...vectors) {
         const geometricMean = new FloatArrayType(vectors[0]);
@@ -495,10 +507,10 @@ const math = {
      * Subtracts a scalar value from each element of a four-element vector.
      * @method subVec4Scalar
      * @static
-     * @param {Array(Number)} v The vector
+     * @param {Number[]} v The vector
      * @param {Number} s The scalar
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, v otherwise
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, v otherwise
      */
     subVec4Scalar(v, s, dest) {
         if (!dest) {
@@ -515,10 +527,10 @@ const math = {
      * Sets each element of a 4-element vector to a scalar value minus the value of that element.
      * @method subScalarVec4
      * @static
-     * @param {Array(Number)} v The vector
+     * @param {Number[]} v The vector
      * @param {Number} s The scalar
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, v otherwise
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, v otherwise
      */
     subScalarVec4(v, s, dest) {
         if (!dest) {
@@ -535,10 +547,10 @@ const math = {
      * Multiplies one two-element vector by another.
      * @method mulVec2
      * @static
-     * @param {Array(Number)} u First vector
-     * @param {Array(Number)} v Second vector
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, u otherwise
+     * @param {Number[]} u First vector
+     * @param {Number[]} v Second vector
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, u otherwise
      */
     mulVec2(u, v, dest) {
         if (!dest) {
@@ -553,10 +565,10 @@ const math = {
      * Multiplies one three-element vector by another.
      * @method mulVec3
      * @static
-     * @param {Array(Number)} u First vector
-     * @param {Array(Number)} v Second vector
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, u otherwise
+     * @param {Number[]} u First vector
+     * @param {Number[]} v Second vector
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, u otherwise
      */
     mulVec3(u, v, dest) {
         if (!dest) {
@@ -572,10 +584,10 @@ const math = {
      * Multiplies one four-element vector by another.
      * @method mulVec4
      * @static
-     * @param {Array(Number)} u First vector
-     * @param {Array(Number)} v Second vector
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, u otherwise
+     * @param {Number[]} u First vector
+     * @param {Number[]} v Second vector
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, u otherwise
      */
     mulVec4(u, v, dest) {
         if (!dest) {
@@ -592,10 +604,10 @@ const math = {
      * Multiplies each element of a four-element vector by a scalar.
      * @method mulVec34calar
      * @static
-     * @param {Array(Number)} v The vector
+     * @param {Number[]} v The vector
      * @param {Number} s The scalar
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, v otherwise
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, v otherwise
      */
     mulVec4Scalar(v, s, dest) {
         if (!dest) {
@@ -612,10 +624,10 @@ const math = {
      * Multiplies each element of a three-element vector by a scalar.
      * @method mulVec3Scalar
      * @static
-     * @param {Array(Number)} v The vector
+     * @param {Number[]} v The vector
      * @param {Number} s The scalar
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, v otherwise
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, v otherwise
      */
     mulVec3Scalar(v, s, dest) {
         if (!dest) {
@@ -631,10 +643,10 @@ const math = {
      * Multiplies each element of a two-element vector by a scalar.
      * @method mulVec2Scalar
      * @static
-     * @param {Array(Number)} v The vector
+     * @param {Number[]} v The vector
      * @param {Number} s The scalar
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, v otherwise
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, v otherwise
      */
     mulVec2Scalar(v, s, dest) {
         if (!dest) {
@@ -649,10 +661,10 @@ const math = {
      * Divides one three-element vector by another.
      * @method divVec3
      * @static
-     * @param {Array(Number)} u First vector
-     * @param {Array(Number)} v Second vector
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, u otherwise
+     * @param {Number[]} u First vector
+     * @param {Number[]} v Second vector
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, u otherwise
      */
     divVec3(u, v, dest) {
         if (!dest) {
@@ -668,10 +680,10 @@ const math = {
      * Divides one four-element vector by another.
      * @method divVec4
      * @static
-     * @param {Array(Number)} u First vector
-     * @param {Array(Number)} v Second vector
-     * @param  {Array(Number)} [dest] Destination vector
-     * @return {Array(Number)} dest if specified, u otherwise
+     * @param {Number[]} u First vector
+     * @param {Number[]} v Second vector
+     * @param  {Number[]} [dest] Destination vector
+     * @return {Number[]} dest if specified, u otherwise
      */
     divVec4(u, v, dest) {
         if (!dest) {
@@ -767,8 +779,8 @@ const math = {
      * Returns the dot product of two four-element vectors.
      * @method dotVec4
      * @static
-     * @param {Array(Number)} u First vector
-     * @param {Array(Number)} v Second vector
+     * @param {Number[]} u First vector
+     * @param {Number[]} v Second vector
      * @return The dot product
      */
     dotVec4(u, v) {
@@ -779,8 +791,8 @@ const math = {
      * Returns the cross product of two four-element vectors.
      * @method cross3Vec4
      * @static
-     * @param {Array(Number)} u First vector
-     * @param {Array(Number)} v Second vector
+     * @param {Number[]} u First vector
+     * @param {Number[]} v Second vector
      * @return The cross product
      */
     cross3Vec4(u, v) {
@@ -801,9 +813,10 @@ const math = {
      * Returns the cross product of two three-element vectors.
      * @method cross3Vec3
      * @static
-     * @param {Array(Number)} u First vector
-     * @param {Array(Number)} v Second vector
-     * @return The cross product
+     * @param {Number[]} u First vector
+     * @param {Number[]} v Second vector
+     * @param {Number[]} [dest] Destination vector, the first vector by default.
+     * @returns {Number[]} The cross product
      */
     cross3Vec3(u, v, dest) {
         if (!dest) {
@@ -830,7 +843,7 @@ const math = {
      * Returns the length of a four-element vector.
      * @method lenVec4
      * @static
-     * @param {Array(Number)} v The vector
+     * @param {Number[]} v The vector
      * @return The length
      */
     lenVec4(v) {
@@ -841,8 +854,8 @@ const math = {
      * Returns the dot product of two three-element vectors.
      * @method dotVec3
      * @static
-     * @param {Array(Number)} u First vector
-     * @param {Array(Number)} v Second vector
+     * @param {Number[]} u First vector
+     * @param {Number[]} v Second vector
      * @return The dot product
      */
     dotVec3(u, v) {
@@ -853,8 +866,8 @@ const math = {
      * Returns the dot product of two two-element vectors.
      * @method dotVec4
      * @static
-     * @param {Array(Number)} u First vector
-     * @param {Array(Number)} v Second vector
+     * @param {Number[]} u First vector
+     * @param {Number[]} v Second vector
      * @return The dot product
      */
     dotVec2(u, v) {
@@ -875,7 +888,7 @@ const math = {
      * Returns the length of a three-element vector.
      * @method lenVec3
      * @static
-     * @param {Array(Number)} v The vector
+     * @param {Number[]} v The vector
      * @return The length
      */
     lenVec3(v) {
@@ -891,7 +904,7 @@ const math = {
      * Returns the length of a two-element vector.
      * @method lenVec2
      * @static
-     * @param {Array(Number)} v The vector
+     * @param {Number[]} v The vector
      * @return The length
      */
     lenVec2(v) {
@@ -933,6 +946,9 @@ const math = {
      * Normalizes a three-element vector
      * @method normalizeVec4
      * @static
+     * @param {Number[]} v The vector.
+     * @param {Number[]} [dest] Destination vector, the vector itself by default.
+     * @returns {Number[]} dest if specified, v otherwise
      */
     normalizeVec3(v, dest) {
         const f = 1.0 / math.lenVec3(v);
@@ -1505,6 +1521,10 @@ const math = {
      * Multiplies the given 4x4 matrix by the given four-element vector.
      * @method mulMat4v4
      * @static
+     * @param {Number[]} m The 4x4 matrix.
+     * @param {Number[]} v The four-element vector.
+     * @param {Number[]} [dest] Destination vector, created by default.
+     * @returns {Number[]}
      */
     mulMat4v4(m, v, dest = math.vec4()) {
         const v0 = v[0];
@@ -1902,6 +1922,9 @@ const math = {
      * Returns 4x4 scale matrix.
      * @method scalingMat4v
      * @static
+     * @param {Number[]} v The three-element scale vector.
+     * @param {Number[]} [m] Destination 4x4 matrix, an identity matrix by default.
+     * @returns {Number[]}
      */
     scalingMat4v(v, m = math.identityMat4()) {
         m[0] = v[0];
@@ -1914,6 +1937,9 @@ const math = {
      * Returns 3x3 scale matrix.
      * @method scalingMat3v
      * @static
+     * @param {Number[]} v The two-element scale vector.
+     * @param {Number[]} [m] Destination 3x3 matrix, an identity matrix by default.
+     * @returns {Number[]}
      */
     scalingMat3v(v, m = math.identityMat3()) {
         m[0] = v[0];
@@ -2153,6 +2179,14 @@ const math = {
         return dest;
     },
 
+    /**
+     * Composes a 4x4 matrix from a position, a rotation quaternion and a scale.
+     * @param {Number[]} position The three-element position.
+     * @param {Number[]} quaternion The rotation quaternion.
+     * @param {Number[]} scale The three-element scale.
+     * @param {Number[]} [mat] Destination 4x4 matrix, created by default.
+     * @returns {Number[]}
+     */
     composeMat4(position, quaternion, scale, mat = math.mat4()) {
         math.quaternionToRotationMat4(quaternion, mat);
         math.scaleMat4v(scale, mat);
@@ -2250,7 +2284,7 @@ const math = {
      * @param up vec3 pointing "up"
      * @param dest mat4 Optional, mat4 matrix will be written into
      *
-     * @return {mat4} dest if specified, a new mat4 otherwise
+     * @return {Number[]} dest if specified, a new mat4 otherwise
      */
     lookAtMat4v(pos, target, up, dest) {
         if (!dest) {
@@ -2517,6 +2551,10 @@ const math = {
      * Transforms a three-element position by a 4x4 matrix.
      * @method transformPoint3
      * @static
+     * @param {Number[]} m The 4x4 matrix.
+     * @param {Number[]} p The three-element position.
+     * @param {Number[]} [dest] Destination position, created by default.
+     * @returns {Number[]}
      */
     transformPoint3(m, p, dest = math.vec3()) {
 
@@ -2535,6 +2573,10 @@ const math = {
      * Transforms a homogeneous coordinate by a 4x4 matrix.
      * @method transformPoint3
      * @static
+     * @param {Number[]} m The 4x4 matrix.
+     * @param {Number[]} v The homogeneous coordinate.
+     * @param {Number[]} [dest] Destination coordinate, created by default.
+     * @returns {Number[]}
      */
     transformPoint4(m, v, dest = math.vec4()) {
         dest[0] = m[0] * v[0] + m[4] * v[1] + m[8] * v[2] + m[12] * v[3];
@@ -2728,10 +2770,11 @@ const math = {
     /**
      * Rotate a 2D vector around a center point.
      *
-     * @param a
-     * @param center
-     * @param angle
-     * @returns {math}
+     * @param {Number[]} a The 2D vector.
+     * @param {Number[]} center The center point.
+     * @param {Number} angle The angle, in radians.
+     * @param {Number[]} [dest] Destination vector, the vector itself by default.
+     * @returns {Number[]}
      */
     rotateVec2(a, center, angle, dest = a) {
         const c = Math.cos(angle);
@@ -2924,7 +2967,7 @@ const math = {
      *
      * @method flatten
      * @static
-     * @param {Array of Arrays} a A 2D array
+     * @param {Array<Array<*>>} a A 2D array
      * @returns Flattened 1D array
      */
     flatten(a) {
@@ -2948,6 +2991,11 @@ const math = {
     },
 
 
+    /**
+     * Returns an identity quaternion.
+     * @param {Number[]} [dest] Destination quaternion, created by default.
+     * @returns {Number[]}
+     */
     identityQuaternion(dest = math.vec4()) {
         dest[0] = 0.0;
         dest[1] = 0.0;
@@ -3026,6 +3074,12 @@ const math = {
         return dest;
     },
 
+    /**
+     * Converts the rotation part of a 4x4 matrix to a quaternion. The upper 3x3 of the matrix must be a pure rotation (no scale).
+     * @param {Number[]} m The 4x4 matrix.
+     * @param {Number[]} [dest] Destination quaternion, created by default.
+     * @returns {Number[]}
+     */
     mat4ToQuaternion(m, dest = math.vec4()) {
         // http://www.euclideanspace.com/maths/geometry/rotations/conversions/matrixToQuaternion/index.htm
 
@@ -3084,6 +3138,13 @@ const math = {
         return dest;
     },
 
+    /**
+     * Returns the quaternion that rotates the first vector onto the second vector.
+     * @param {Number[]} u The first three-element vector.
+     * @param {Number[]} v The second three-element vector.
+     * @param {Number[]} [dest] Destination quaternion, created by default.
+     * @returns {Number[]}
+     */
     vec3PairToQuaternion(u, v, dest = math.vec4()) {
         const norm_u_norm_v = Math.sqrt(math.dotVec3(u, u) * math.dotVec3(v, v));
         let real_part = norm_u_norm_v + math.dotVec3(u, v);
@@ -3119,6 +3180,12 @@ const math = {
         return math.normalizeQuaternion(dest);
     },
 
+    /**
+     * Converts an angle-axis rotation to a quaternion.
+     * @param {Number[]} angleAxis The rotation as ````[x, y, z, angle]````, with the angle in radians.
+     * @param {Number[]} [dest] Destination quaternion, created by default.
+     * @returns {Number[]}
+     */
     angleAxisToQuaternion(angleAxis, dest = math.vec4()) {
         const halfAngle = angleAxis[3] / 2.0;
         const fsin = Math.sin(halfAngle);
@@ -3139,6 +3206,13 @@ const math = {
         };
     }))(),
 
+    /**
+     * Multiplies two quaternions.
+     * @param {Number[]} p The first quaternion.
+     * @param {Number[]} q The second quaternion.
+     * @param {Number[]} [dest] Destination quaternion, created by default.
+     * @returns {Number[]}
+     */
     mulQuaternions(p, q, dest = math.vec4()) {
         const p0 = p[0];
         const p1 = p[1];
@@ -3155,6 +3229,13 @@ const math = {
         return dest;
     },
 
+    /**
+     * Rotates a three-element vector by a quaternion.
+     * @param {Number[]} q The quaternion.
+     * @param {Number[]} vec The three-element vector.
+     * @param {Number[]} [dest] Destination vector, created by default.
+     * @returns {Number[]}
+     */
     vec3ApplyQuaternion(q, vec, dest = math.vec3()) {
         const x = vec[0];
         const y = vec[1];
@@ -3288,6 +3369,12 @@ const math = {
         return math.normalizeQuaternion(math.conjugateQuaternion(q, dest));
     },
 
+    /**
+     * Converts a quaternion to an angle-axis rotation.
+     * @param {Number[]} q The quaternion.
+     * @param {Number[]} [angleAxis] Destination rotation as ````[x, y, z, angle]````, created by default.
+     * @returns {Number[]}
+     */
     quaternionToAngleAxis(q, angleAxis = math.vec4()) {
         q = math.normalizeQuaternion(q, tempVec4);
         const q3 = q[3];
@@ -3421,6 +3508,10 @@ const math = {
         const max = new FloatArrayType(3);
         const tempVec3 = new FloatArrayType(3);
 
+        /**
+         * @param {Number[]} aabb The AABB.
+         * @returns {Number} The diagonal size.
+         */
         return aabb => {
 
             min[0] = aabb[0];
@@ -3491,6 +3582,9 @@ const math = {
      * Gets the center of an AABB.
      *
      * @private
+     * @param {Number[]} aabb The AABB.
+     * @param {Number[]} [dest] Destination center, created by default.
+     * @returns {Number[]}
      */
     getAABB3Center(aabb, dest) {
         const r = dest || math.vec3();
@@ -3506,6 +3600,9 @@ const math = {
      * Gets the center of a 2D AABB.
      *
      * @private
+     * @param {Number[]} aabb The 2D AABB.
+     * @param {Number[]} [dest] Destination center, created by default.
+     * @returns {Number[]}
      */
     getAABB2Center(aabb, dest) {
         const r = dest || math.vec2();
@@ -3521,6 +3618,8 @@ const math = {
      * Creates new AABB if none supplied.
      *
      * @private
+     * @param {Number[]} [aabb] The AABB to collapse, created by default.
+     * @returns {Number[]}
      */
     collapseAABB3(aabb = math.AABB3()) {
         aabb[0] = math.MAX_DOUBLE;
@@ -3538,6 +3637,9 @@ const math = {
      * an array of eight 3D positions, one for each corner of the boundary.
      *
      * @private
+     * @param {Number[]} aabb The AABB.
+     * @param {Number[]} [obb] Destination OBB, created by default.
+     * @returns {Number[]}
      */
     AABB3ToOBB3(aabb, obb = math.OBB3()) {
         obb[0] = aabb[0];
@@ -3666,6 +3768,9 @@ const math = {
      * Finds the minimum axis-aligned 3D boundary enclosing the homogeneous 3D points (x,y,z,w) given in a flattened array.
      *
      * @private
+     * @param {Number[]} obb The OBB.
+     * @param {Number[]} [aabb] Destination AABB, created by default.
+     * @returns {Number[]}
      */
     OBB3ToAABB3(obb, aabb = math.AABB3()) {
         let xmin = math.MAX_DOUBLE;
@@ -3724,6 +3829,9 @@ const math = {
      * Finds the minimum axis-aligned 3D boundary enclosing the given 3D points.
      *
      * @private
+     * @param {Number[][]} points The 3D points.
+     * @param {Number[]} [aabb] Destination AABB, created by default.
+     * @returns {Number[]}
      */
     points3ToAABB3(points, aabb = math.AABB3()) {
         let xmin = math.MAX_DOUBLE;
@@ -3939,6 +4047,9 @@ const math = {
      * Gets the center of a bounding sphere.
      *
      * @private
+     * @param {Number[]} sphere The sphere as ````[x, y, z, radius]````.
+     * @param {Number[]} [dest] Destination center, created by default.
+     * @returns {Number[]}
      */
     getSphere3Center(sphere, dest = math.vec3()) {
         dest[0] = sphere[0];
@@ -3952,6 +4063,9 @@ const math = {
      * Gets the 3D center of the given flat array of 3D positions.
      *
      * @private
+     * @param {Number[]} positions Flat array of 3D positions.
+     * @param {Number[]} [center] Destination center, created by default.
+     * @returns {Number[]}
      */
     getPositionsCenter(positions, center = math.vec3()) {
         let xCenter = 0;
@@ -4077,6 +4191,8 @@ const math = {
      * Creates new AABB if none supplied.
      *
      * @private
+     * @param {Number[]} [aabb] The 2D AABB to collapse, created by default.
+     * @returns {Number[]}
      */
     collapseAABB2(aabb = math.AABB2()) {
         aabb[0] = math.MAX_DOUBLE;
@@ -4146,6 +4262,9 @@ const math = {
      * Finds the minimum 2D projected axis-aligned boundary enclosing the given 3D points.
      *
      * @private
+     * @param {Number[]} points Flat array of homogeneous 3D points.
+     * @param {Number[]} [aabb] Destination 2D AABB, created by default.
+     * @returns {Number[]}
      */
     OBB3ToAABB2(points, aabb = math.AABB2()) {
         let xmin = math.MAX_DOUBLE;
@@ -4346,6 +4465,11 @@ const math = {
      * Calculates the normal vector of a triangle.
      *
      * @private
+     * @param {Number[]} a First triangle vertex.
+     * @param {Number[]} b Second triangle vertex.
+     * @param {Number[]} c Third triangle vertex.
+     * @param {Number[]} [normal] Destination normal, created by default.
+     * @returns {Number[]}
      */
     triangleNormal(a, b, c, normal = math.vec3()) {
         const p1x = b[0] - a[0];
@@ -4524,6 +4648,12 @@ const math = {
      * Gets cartesian coordinates from barycentric coordinates within a triangle.
      *
      * @private
+     * @param {Number[]} bary The barycentric coordinates.
+     * @param {Number[]} a First triangle vertex.
+     * @param {Number[]} b Second triangle vertex.
+     * @param {Number[]} c Third triangle vertex.
+     * @param {Number[]} [cartesian] Destination position, created by default.
+     * @returns {Number[]}
      */
     barycentricToCartesian(bary, a, b, c, cartesian = math.vec3()) {
         const u = bary[0];
@@ -4621,6 +4751,12 @@ const math = {
         const ac = new FloatArrayType(3);
         const crossVec = new FloatArrayType(3);
 
+        /**
+         * @param {Number[]} positions Flat array of 3D positions.
+         * @param {Number[]} indices Triangle indices.
+         * @param {Number[]} [normals] Destination normals, created by default.
+         * @returns {Number[]} The normals.
+         */
         return (positions, indices, normals) => {
 
             let i;
@@ -5302,554 +5438,560 @@ const math = {
     }
 };
 
-math.buildEdgeIndices = (function () {
+// These functions are added with Object.assign and not with "math.name = ...".
+// Such an assignment makes tsc drop all the other members of math from the
+// generated declaration (scripts/declarations).
+Object.assign(math, {
 
-    const uniquePositions = [];
-    const indicesLookup = [];
-    const indicesReverseLookup = [];
-    const weldedIndices = [];
+    buildEdgeIndices: (function () {
 
-    // TODO: Optimize with caching, but need to cater to both compressed and uncompressed positions
+        const uniquePositions = [];
+        const indicesLookup = [];
+        const indicesReverseLookup = [];
+        const weldedIndices = [];
 
-    const faces = [];
-    let numFaces = 0;
-    const compa = new Uint16Array(3);
-    const compb = new Uint16Array(3);
-    const compc = new Uint16Array(3);
-    const a = math.vec3();
-    const b = math.vec3();
-    const c = math.vec3();
-    const cb = math.vec3();
-    const ab = math.vec3();
-    const cross = math.vec3();
-    const normal = math.vec3();
+        // TODO: Optimize with caching, but need to cater to both compressed and uncompressed positions
 
-    function weldVertices(positions, indices) {
-        const positionsMap = {}; // Hashmap for looking up vertices by position coordinates (and making sure they are unique)
-        let vx;
-        let vy;
-        let vz;
-        let key;
-        const precisionPoints = 4; // number of decimal points, e.g. 4 for epsilon of 0.0001
-        const precision = Math.pow(10, precisionPoints);
-        let i;
-        let len;
-        let lenUniquePositions = 0;
-        for (i = 0, len = positions.length; i < len; i += 3) {
-            vx = positions[i];
-            vy = positions[i + 1];
-            vz = positions[i + 2];
-            key = Math.round(vx * precision) + '_' + Math.round(vy * precision) + '_' + Math.round(vz * precision);
-            if (positionsMap[key] === undefined) {
-                positionsMap[key] = lenUniquePositions / 3;
-                uniquePositions[lenUniquePositions++] = vx;
-                uniquePositions[lenUniquePositions++] = vy;
-                uniquePositions[lenUniquePositions++] = vz;
+        const faces = [];
+        let numFaces = 0;
+        const compa = new Uint16Array(3);
+        const compb = new Uint16Array(3);
+        const compc = new Uint16Array(3);
+        const a = math.vec3();
+        const b = math.vec3();
+        const c = math.vec3();
+        const cb = math.vec3();
+        const ab = math.vec3();
+        const cross = math.vec3();
+        const normal = math.vec3();
+
+        function weldVertices(positions, indices) {
+            const positionsMap = {}; // Hashmap for looking up vertices by position coordinates (and making sure they are unique)
+            let vx;
+            let vy;
+            let vz;
+            let key;
+            const precisionPoints = 4; // number of decimal points, e.g. 4 for epsilon of 0.0001
+            const precision = Math.pow(10, precisionPoints);
+            let i;
+            let len;
+            let lenUniquePositions = 0;
+            for (i = 0, len = positions.length; i < len; i += 3) {
+                vx = positions[i];
+                vy = positions[i + 1];
+                vz = positions[i + 2];
+                key = Math.round(vx * precision) + '_' + Math.round(vy * precision) + '_' + Math.round(vz * precision);
+                if (positionsMap[key] === undefined) {
+                    positionsMap[key] = lenUniquePositions / 3;
+                    uniquePositions[lenUniquePositions++] = vx;
+                    uniquePositions[lenUniquePositions++] = vy;
+                    uniquePositions[lenUniquePositions++] = vz;
+                }
+                indicesLookup[i / 3] = positionsMap[key];
             }
-            indicesLookup[i / 3] = positionsMap[key];
-        }
-        for (i = 0, len = indices.length; i < len; i++) {
-            weldedIndices[i] = indicesLookup[indices[i]];
-            indicesReverseLookup[weldedIndices[i]] = indices[i];
-        }
-    }
-
-    function buildFaces(numIndices, positionsDecodeMatrix) {
-        numFaces = 0;
-        for (let i = 0, len = numIndices; i < len; i += 3) {
-            const ia = ((weldedIndices[i]) * 3);
-            const ib = ((weldedIndices[i + 1]) * 3);
-            const ic = ((weldedIndices[i + 2]) * 3);
-            if (positionsDecodeMatrix) {
-                compa[0] = uniquePositions[ia];
-                compa[1] = uniquePositions[ia + 1];
-                compa[2] = uniquePositions[ia + 2];
-                compb[0] = uniquePositions[ib];
-                compb[1] = uniquePositions[ib + 1];
-                compb[2] = uniquePositions[ib + 2];
-                compc[0] = uniquePositions[ic];
-                compc[1] = uniquePositions[ic + 1];
-                compc[2] = uniquePositions[ic + 2];
-                // Decode
-                math.decompressPosition(compa, positionsDecodeMatrix, a);
-                math.decompressPosition(compb, positionsDecodeMatrix, b);
-                math.decompressPosition(compc, positionsDecodeMatrix, c);
-            } else {
-                a[0] = uniquePositions[ia];
-                a[1] = uniquePositions[ia + 1];
-                a[2] = uniquePositions[ia + 2];
-                b[0] = uniquePositions[ib];
-                b[1] = uniquePositions[ib + 1];
-                b[2] = uniquePositions[ib + 2];
-                c[0] = uniquePositions[ic];
-                c[1] = uniquePositions[ic + 1];
-                c[2] = uniquePositions[ic + 2];
+            for (i = 0, len = indices.length; i < len; i++) {
+                weldedIndices[i] = indicesLookup[indices[i]];
+                indicesReverseLookup[weldedIndices[i]] = indices[i];
             }
-            math.subVec3(c, b, cb);
-            math.subVec3(a, b, ab);
-            math.cross3Vec3(cb, ab, cross);
-            math.normalizeVec3(cross, normal);
-            const face = faces[numFaces] || (faces[numFaces] = {normal: math.vec3()});
-            face.normal[0] = normal[0];
-            face.normal[1] = normal[1];
-            face.normal[2] = normal[2];
-            numFaces++;
         }
-    }
 
-    return function (positions, indices, positionsDecodeMatrix, edgeThreshold) {
-        weldVertices(positions, indices);
-        buildFaces(indices.length, positionsDecodeMatrix);
-        const edgeIndices = [];
-        const thresholdDot = Math.cos(math.DEGTORAD * edgeThreshold);
-        const edges = {};
-        let edge1;
-        let edge2;
-        let index1;
-        let index2;
-        let key;
-        let largeIndex = false;
-        let edge;
-        let normal1;
-        let normal2;
-        let dot;
-        let ia;
-        let ib;
-        for (let i = 0, len = indices.length; i < len; i += 3) {
-            const faceIndex = i / 3;
-            for (let j = 0; j < 3; j++) {
-                edge1 = weldedIndices[i + j];
-                edge2 = weldedIndices[i + ((j + 1) % 3)];
-                index1 = Math.min(edge1, edge2);
-                index2 = Math.max(edge1, edge2);
-                key = index1 + "," + index2;
-                if (edges[key] === undefined) {
-                    edges[key] = {
-                        index1: index1,
-                        index2: index2,
-                        face1: faceIndex,
-                        face2: undefined
-                    };
+        function buildFaces(numIndices, positionsDecodeMatrix) {
+            numFaces = 0;
+            for (let i = 0, len = numIndices; i < len; i += 3) {
+                const ia = ((weldedIndices[i]) * 3);
+                const ib = ((weldedIndices[i + 1]) * 3);
+                const ic = ((weldedIndices[i + 2]) * 3);
+                if (positionsDecodeMatrix) {
+                    compa[0] = uniquePositions[ia];
+                    compa[1] = uniquePositions[ia + 1];
+                    compa[2] = uniquePositions[ia + 2];
+                    compb[0] = uniquePositions[ib];
+                    compb[1] = uniquePositions[ib + 1];
+                    compb[2] = uniquePositions[ib + 2];
+                    compc[0] = uniquePositions[ic];
+                    compc[1] = uniquePositions[ic + 1];
+                    compc[2] = uniquePositions[ic + 2];
+                    // Decode
+                    math.decompressPosition(compa, positionsDecodeMatrix, a);
+                    math.decompressPosition(compb, positionsDecodeMatrix, b);
+                    math.decompressPosition(compc, positionsDecodeMatrix, c);
                 } else {
-                    edges[key].face2 = faceIndex;
+                    a[0] = uniquePositions[ia];
+                    a[1] = uniquePositions[ia + 1];
+                    a[2] = uniquePositions[ia + 2];
+                    b[0] = uniquePositions[ib];
+                    b[1] = uniquePositions[ib + 1];
+                    b[2] = uniquePositions[ib + 2];
+                    c[0] = uniquePositions[ic];
+                    c[1] = uniquePositions[ic + 1];
+                    c[2] = uniquePositions[ic + 2];
                 }
+                math.subVec3(c, b, cb);
+                math.subVec3(a, b, ab);
+                math.cross3Vec3(cb, ab, cross);
+                math.normalizeVec3(cross, normal);
+                const face = faces[numFaces] || (faces[numFaces] = {normal: math.vec3()});
+                face.normal[0] = normal[0];
+                face.normal[1] = normal[1];
+                face.normal[2] = normal[2];
+                numFaces++;
             }
         }
-        for (key in edges) {
-            edge = edges[key];
-            // an edge is only rendered if the angle (in degrees) between the face normals of the adjoining faces exceeds this value. default = 1 degree.
-            if (edge.face2 !== undefined) {
-                normal1 = faces[edge.face1].normal;
-                normal2 = faces[edge.face2].normal;
-                dot = math.dotVec3(normal1, normal2);
-                if (dot > thresholdDot) {
-                    continue;
-                }
-            }
-            ia = indicesReverseLookup[edge.index1];
-            ib = indicesReverseLookup[edge.index2];
-            if (!largeIndex && ia > 65535 || ib > 65535) {
-                largeIndex = true;
-            }
-            edgeIndices.push(ia);
-            edgeIndices.push(ib);
-        }
-        return (largeIndex) ? new Uint32Array(edgeIndices) : new Uint16Array(edgeIndices);
-    };
-})();
 
-
-/**
- * Returns `true` if a plane clips the given 3D positions.
- * @param {Number[]} pos Position in plane
- * @param {Number[]} dir Direction of plane
- * @param {number} positions Flat array of 3D positions.
- * @param {number} numElementsPerPosition Number of elements perposition - usually either 3 or 4.
- * @returns {boolean}
- */
-math.planeClipsPositions3 = function (pos, dir, positions, numElementsPerPosition = 3) {
-    for (let i = 0, len = positions.length; i < len; i += numElementsPerPosition) {
-        tempVec3a[0] = positions[i + 0] - pos[0];
-        tempVec3a[1] = positions[i + 1] - pos[1];
-        tempVec3a[2] = positions[i + 2] - pos[2];
-        let dotProduct = tempVec3a[0] * dir[0] + tempVec3a[1] * dir[1] + tempVec3a[2] * dir[2];
-        if (dotProduct < 0) {
-            return true;
-        }
-    }
-    return false;
-};
-
-/**
- * Tests whether a plane intersects a bouding box.
- * @param plane SectionPlane
- * @param aabb Bounding box
- * @returns {boolean}
- */
-math.planeIntersectsAABB3 = (plane, aabb) => {
-    const min = [aabb[0], aabb[1], aabb[2]];
-    const max = [aabb[3], aabb[4], aabb[5]];
-
-    const corners = [
-        [min[0], min[1], min[2]], // 000
-        [max[0], min[1], min[2]], // 100
-        [min[0], max[1], min[2]], // 010
-        [max[0], max[1], min[2]], // 110
-        [min[0], min[1], max[2]], // 001
-        [max[0], min[1], max[2]], // 101
-        [min[0], max[1], max[2]], // 011
-        [max[0], max[1], max[2]]  // 111
-    ];
-
-    // Calculate distance from each corner to the plane
-    let hasPositive = false;
-    let hasNegative = false;
-
-    for (const corner of corners) {
-        const distance = plane.dist + math.dotVec3(plane.dir, corner);
-
-        if (distance > 0) hasPositive = true;
-        if (distance < 0) hasNegative = true;
-
-        // If we found points on both sides, the plane intersects the box
-        if (hasPositive && hasNegative) return true;
-    }
-
-    // If all points are on the same side, no intersection
-    return false;
-};
-
-/**
- * makeSectionPlaneSlicer returns a function that slices a given geometry with a given SectionPlane
- * The implementation finds segments where the SectionPlane intersects with the geometry's surface.
- * These segments form loops that are triangulated using the Earcut algorithm, taking internal holes into account.
- * @param {Number[]} pos SectionPlane position 3D vector
- * @param {Number[]} dir SectionPlane rotation quaternion
- * @returns {function}
- */
-math.makeSectionPlaneSlicer = (function() {
-
-    const tempVec2a = math.vec2();
-    const tempVec2b = math.vec2();
-    const tempVec2c = math.vec2();
-    const tempVec2d = math.vec2();
-
-    const tempVec3a = math.vec3();
-    const tempVec3b = math.vec3();
-    const tempVec3c = math.vec3();
-    const tempVec3d = math.vec3();
-
-    const triangle = [ math.vec3(), math.vec3(), math.vec3() ];
-    const tmpIntersections = [ null, null, null ];
-    const tmpPositions     = [ null, null, null ];
-    const tmpReferences    = [ null, null, null ];
-
-    const worldRight   = [1, 0, 0];
-    const worldUp      = [0, 1, 0];
-    const worldForward = [0, 0, 1];
-
-    const sqDistVec3 = (function() {
-        const tmp = math.vec3();
-        return (a, b) => math.sqLenVec3(math.subVec3(a, b, tmp));
-    })();
-
-    const iota = n => {
-        const ret = [ ];
-        for (let i = 0; i < n; ++i)
-            ret.push(i);
-        return ret;
-    };
-
-    const ccw = (a, b, c) => ((c[1] - a[1]) * (b[0] - a[0])) > ((b[1] - a[1]) * (c[0] - a[0]));
-
-    return function(plane) {
-        const planeU = math.vec3ApplyQuaternion(plane.quaternion, worldRight,   math.vec3());
-        const planeV = math.vec3ApplyQuaternion(plane.quaternion, worldUp,      math.vec3());
-        const planeN = math.vec3ApplyQuaternion(plane.quaternion, worldForward, math.vec3());
-
-        return function(mesh, cfg = { }) {
-            const planeToMesh = math.subVec3(mesh.origin, plane.pos, math.vec3());
-            const planeDist = math.dotVec3(planeN, planeToMesh);
-
-            const unsortedSegment = [ ];
-            const indexedPositions = [ null ]; // to never return 0 from addPosition, so its result can be used as a predicate
-            const addPosition = (p, addUV) => {
-                const idx = indexedPositions.length;
-                const P = new Float64Array(5);
-                P.set(p);
-                if (addUV) {
-                    math.addVec3(planeToMesh, p, tempVec3a);
-                    P[3] = -math.dotVec3(planeU, tempVec3a);
-                    P[4] = math.dotVec3(planeV, tempVec3a);
-                }
-                indexedPositions.push(P);
-                return idx;
-            };
-
-            const getCoord2D = (idx, dst) => { const P = indexedPositions[idx]; dst[0] = P[3]; dst[1] = P[4]; return dst; };
-
-            const isLoopInside = (inner, outer) => {
-                const bbI = inner.boundingBox;
-                const bbO = outer.boundingBox;
-                if ((bbI[0] < bbO[0]) || (bbI[1] < bbO[1]) || (bbI[2] > bbO[2]) || (bbI[3] > bbO[3])) {
-                    return false;
-                }
-
-                const innerEndpoints = inner.endPoints;
-                const outerEndpoints = outer.endPoints;
-                for (let ii = 0, ij = innerEndpoints.length - 1; ii < innerEndpoints.length; ij = ii++) {
-                    const i0 = getCoord2D(innerEndpoints[ii], tempVec2a);
-                    const [i0x, i0y] = i0;
-                    const i1 = getCoord2D(innerEndpoints[ij], tempVec2b);
-
-                    let inside = false;
-                    for (let i = 0, j = outerEndpoints.length - 1; i < outerEndpoints.length; j = i++) {
-                        const o0 = getCoord2D(outerEndpoints[i], tempVec2c);
-                        const o1 = getCoord2D(outerEndpoints[j], tempVec2d);
-
-                        if ((ccw(i0, o0, o1) !== ccw(i1, o0, o1)) && (ccw(i0, i1, o0) !== ccw(i0, i1, o1))) {
-                            return false; // segments intersect
-                        }
-
-                        const [o0x, o0y] = o0;
-                        const [o1x, o1y] = o1;
-
-                        const dx = i0x - o0x;
-                        const dy = i0y - o0y;
-
-                        const oDx = o1x - o0x;
-                        const oDy = o1y - o0y;
-
-                        const dot = (((oDx !== 0) || (oDy !== 0)) && (Math.abs(oDx * dy - oDy * dx) < 1e-10)) ? (dx * oDx + dy * oDy) : -1;
-                        if ((dot >= 0) && (dot <= (Math.pow(oDx, 2) + Math.pow(oDy, 2)))) {
-                            return false; // on edge
-                        }
-
-                        if (((o0y > i0y) !== (o1y > i0y)) && (dx < (dy * oDx / oDy))) {
-                            inside = !inside;
-                        }
+        return function (positions, indices, positionsDecodeMatrix, edgeThreshold) {
+            weldVertices(positions, indices);
+            buildFaces(indices.length, positionsDecodeMatrix);
+            const edgeIndices = [];
+            const thresholdDot = Math.cos(math.DEGTORAD * edgeThreshold);
+            const edges = {};
+            let edge1;
+            let edge2;
+            let index1;
+            let index2;
+            let key;
+            let largeIndex = false;
+            let edge;
+            let normal1;
+            let normal2;
+            let dot;
+            let ia;
+            let ib;
+            for (let i = 0, len = indices.length; i < len; i += 3) {
+                const faceIndex = i / 3;
+                for (let j = 0; j < 3; j++) {
+                    edge1 = weldedIndices[i + j];
+                    edge2 = weldedIndices[i + ((j + 1) % 3)];
+                    index1 = Math.min(edge1, edge2);
+                    index2 = Math.max(edge1, edge2);
+                    key = index1 + "," + index2;
+                    if (edges[key] === undefined) {
+                        edges[key] = {
+                            index1: index1,
+                            index2: index2,
+                            face1: faceIndex,
+                            face2: undefined
+                        };
+                    } else {
+                        edges[key].face2 = faceIndex;
                     }
-                    if (! inside) {
+                }
+            }
+            for (key in edges) {
+                edge = edges[key];
+                // an edge is only rendered if the angle (in degrees) between the face normals of the adjoining faces exceeds this value. default = 1 degree.
+                if (edge.face2 !== undefined) {
+                    normal1 = faces[edge.face1].normal;
+                    normal2 = faces[edge.face2].normal;
+                    dot = math.dotVec3(normal1, normal2);
+                    if (dot > thresholdDot) {
+                        continue;
+                    }
+                }
+                ia = indicesReverseLookup[edge.index1];
+                ib = indicesReverseLookup[edge.index2];
+                if (!largeIndex && ia > 65535 || ib > 65535) {
+                    largeIndex = true;
+                }
+                edgeIndices.push(ia);
+                edgeIndices.push(ib);
+            }
+            return (largeIndex) ? new Uint32Array(edgeIndices) : new Uint16Array(edgeIndices);
+        };
+    })(),
+
+
+    /**
+     * Returns `true` if a plane clips the given 3D positions.
+     * @param {Number[]} pos Position in plane
+     * @param {Number[]} dir Direction of plane
+     * @param {number} positions Flat array of 3D positions.
+     * @param {number} numElementsPerPosition Number of elements perposition - usually either 3 or 4.
+     * @returns {boolean}
+     */
+    planeClipsPositions3: function (pos, dir, positions, numElementsPerPosition = 3) {
+        for (let i = 0, len = positions.length; i < len; i += numElementsPerPosition) {
+            tempVec3a[0] = positions[i + 0] - pos[0];
+            tempVec3a[1] = positions[i + 1] - pos[1];
+            tempVec3a[2] = positions[i + 2] - pos[2];
+            let dotProduct = tempVec3a[0] * dir[0] + tempVec3a[1] * dir[1] + tempVec3a[2] * dir[2];
+            if (dotProduct < 0) {
+                return true;
+            }
+        }
+        return false;
+    },
+
+    /**
+     * Tests whether a plane intersects a bouding box.
+     * @param plane SectionPlane
+     * @param aabb Bounding box
+     * @returns {boolean}
+     */
+    planeIntersectsAABB3: (plane, aabb) => {
+        const min = [aabb[0], aabb[1], aabb[2]];
+        const max = [aabb[3], aabb[4], aabb[5]];
+
+        const corners = [
+            [min[0], min[1], min[2]], // 000
+            [max[0], min[1], min[2]], // 100
+            [min[0], max[1], min[2]], // 010
+            [max[0], max[1], min[2]], // 110
+            [min[0], min[1], max[2]], // 001
+            [max[0], min[1], max[2]], // 101
+            [min[0], max[1], max[2]], // 011
+            [max[0], max[1], max[2]]  // 111
+        ];
+
+        // Calculate distance from each corner to the plane
+        let hasPositive = false;
+        let hasNegative = false;
+
+        for (const corner of corners) {
+            const distance = plane.dist + math.dotVec3(plane.dir, corner);
+
+            if (distance > 0) hasPositive = true;
+            if (distance < 0) hasNegative = true;
+
+            // If we found points on both sides, the plane intersects the box
+            if (hasPositive && hasNegative) return true;
+        }
+
+        // If all points are on the same side, no intersection
+        return false;
+    },
+
+    /**
+     * makeSectionPlaneSlicer returns a function that slices a given geometry with a given SectionPlane
+     * The implementation finds segments where the SectionPlane intersects with the geometry's surface.
+     * These segments form loops that are triangulated using the Earcut algorithm, taking internal holes into account.
+     * @param {Number[]} pos SectionPlane position 3D vector
+     * @param {Number[]} dir SectionPlane rotation quaternion
+     * @returns {function}
+     */
+    makeSectionPlaneSlicer: (function() {
+
+        const tempVec2a = math.vec2();
+        const tempVec2b = math.vec2();
+        const tempVec2c = math.vec2();
+        const tempVec2d = math.vec2();
+
+        const tempVec3a = math.vec3();
+        const tempVec3b = math.vec3();
+        const tempVec3c = math.vec3();
+        const tempVec3d = math.vec3();
+
+        const triangle = [ math.vec3(), math.vec3(), math.vec3() ];
+        const tmpIntersections = [ null, null, null ];
+        const tmpPositions     = [ null, null, null ];
+        const tmpReferences    = [ null, null, null ];
+
+        const worldRight   = [1, 0, 0];
+        const worldUp      = [0, 1, 0];
+        const worldForward = [0, 0, 1];
+
+        const sqDistVec3 = (function() {
+            const tmp = math.vec3();
+            return (a, b) => math.sqLenVec3(math.subVec3(a, b, tmp));
+        })();
+
+        const iota = n => {
+            const ret = [ ];
+            for (let i = 0; i < n; ++i)
+                ret.push(i);
+            return ret;
+        };
+
+        const ccw = (a, b, c) => ((c[1] - a[1]) * (b[0] - a[0])) > ((b[1] - a[1]) * (c[0] - a[0]));
+
+        return function(plane) {
+            const planeU = math.vec3ApplyQuaternion(plane.quaternion, worldRight,   math.vec3());
+            const planeV = math.vec3ApplyQuaternion(plane.quaternion, worldUp,      math.vec3());
+            const planeN = math.vec3ApplyQuaternion(plane.quaternion, worldForward, math.vec3());
+
+            return function(mesh, cfg = { }) {
+                const planeToMesh = math.subVec3(mesh.origin, plane.pos, math.vec3());
+                const planeDist = math.dotVec3(planeN, planeToMesh);
+
+                const unsortedSegment = [ ];
+                const indexedPositions = [ null ]; // to never return 0 from addPosition, so its result can be used as a predicate
+                const addPosition = (p, addUV) => {
+                    const idx = indexedPositions.length;
+                    const P = new Float64Array(5);
+                    P.set(p);
+                    if (addUV) {
+                        math.addVec3(planeToMesh, p, tempVec3a);
+                        P[3] = -math.dotVec3(planeU, tempVec3a);
+                        P[4] = math.dotVec3(planeV, tempVec3a);
+                    }
+                    indexedPositions.push(P);
+                    return idx;
+                };
+
+                const getCoord2D = (idx, dst) => { const P = indexedPositions[idx]; dst[0] = P[3]; dst[1] = P[4]; return dst; };
+
+                const isLoopInside = (inner, outer) => {
+                    const bbI = inner.boundingBox;
+                    const bbO = outer.boundingBox;
+                    if ((bbI[0] < bbO[0]) || (bbI[1] < bbO[1]) || (bbI[2] > bbO[2]) || (bbI[3] > bbO[3])) {
                         return false;
                     }
-                }
 
-                return true;
-            };
+                    const innerEndpoints = inner.endPoints;
+                    const outerEndpoints = outer.endPoints;
+                    for (let ii = 0, ij = innerEndpoints.length - 1; ii < innerEndpoints.length; ij = ii++) {
+                        const i0 = getCoord2D(innerEndpoints[ii], tempVec2a);
+                        const [i0x, i0y] = i0;
+                        const i1 = getCoord2D(innerEndpoints[ij], tempVec2b);
 
-            const pos = { indices: [ ], normals: [ ] };
-            const neg = (! cfg.onlyPosSliceWithUV) && { indices: [ ], normals: [ ] };
+                        let inside = false;
+                        for (let i = 0, j = outerEndpoints.length - 1; i < outerEndpoints.length; j = i++) {
+                            const o0 = getCoord2D(outerEndpoints[i], tempVec2c);
+                            const o1 = getCoord2D(outerEndpoints[j], tempVec2d);
 
-            const appendOnSide = (dst, indices, normal) => {
-                if (dst) {
-                    const p0 = indexedPositions[indices[0]];
-                    normal ||= math.normalizeVec3(math.cross3Vec3(math.subVec3(indexedPositions[indices[1]], p0, tempVec3a),
-                                                                  math.subVec3(indexedPositions[indices[2]], p0, tempVec3b),
-                                                                  tempVec3a),
-                                                  tempVec3a);
+                            if ((ccw(i0, o0, o1) !== ccw(i1, o0, o1)) && (ccw(i0, i1, o0) !== ccw(i0, i1, o1))) {
+                                return false; // segments intersect
+                            }
 
-                    for (let i = 0; i < 3; ++i) {
-                        dst.indices.push(indices[i]);
-                        dst.normals.push(normal[0], normal[1], normal[2]);
-                    }
-                }
-            };
+                            const [o0x, o0y] = o0;
+                            const [o1x, o1y] = o1;
 
-            const setVertex = (i, dst) => {
-                const idx = mesh.indices[i] * 3;
-                dst[0] = mesh.positions[idx + 0];
-                dst[1] = mesh.positions[idx + 1];
-                dst[2] = mesh.positions[idx + 2];
-                return dst;
-            };
+                            const dx = i0x - o0x;
+                            const dy = i0y - o0y;
 
-            for (let faceIdx = 0; faceIdx < mesh.indices.length; faceIdx += 3) {
-                const p0 = setVertex(faceIdx + 0, triangle[0]);
-                const p1 = setVertex(faceIdx + 1, triangle[1]);
-                const p2 = setVertex(faceIdx + 2, triangle[2]);
+                            const oDx = o1x - o0x;
+                            const oDy = o1y - o0y;
 
-                if (math.compareVec3(p0, p1) || math.compareVec3(p1, p2) || math.compareVec3(p2, p0)) {
-                    continue; // skip degenerate triangle
-                }
+                            const dot = (((oDx !== 0) || (oDy !== 0)) && (Math.abs(oDx * dy - oDy * dx) < 1e-10)) ? (dx * oDx + dy * oDy) : -1;
+                            if ((dot >= 0) && (dot <= (Math.pow(oDx, 2) + Math.pow(oDy, 2)))) {
+                                return false; // on edge
+                            }
 
-                const d0 = planeDist + math.dotVec3(planeN, p0);
-                const d1 = planeDist + math.dotVec3(planeN, p1);
-                const d2 = planeDist + math.dotVec3(planeN, p2);
-
-                if ((d0 !== 0) || (d1 !== 0) || (d2 !== 0)) {
-                    const i0 = (d0 * d1 <= 0) && addPosition(math.lerpVec3(d0 / (d0 - d1), 0, 1, p0, p1, tempVec3a), true);
-                    const i1 = (d1 * d2 <= 0) && addPosition(math.lerpVec3(d1 / (d1 - d2), 0, 1, p1, p2, tempVec3a), true);
-                    const i2 = (d2 * d0 <= 0) && addPosition(math.lerpVec3(d2 / (d2 - d0), 0, 1, p2, p0, tempVec3a), true);
-
-                    const p = (! cfg.onlyPosSliceWithUV) && tmpPositions;
-                    if (p) {
-                        p[0] = addPosition(p0);
-                        p[1] = addPosition(p1);
-                        p[2] = addPosition(p2);
-                    }
-
-                    if (i0 ? (i1 || i2) : (i1 && i2)) { // triangle intersected by the section plane
-                        unsortedSegment.push(i0 ? [ i0, i1 || i2 ] : [ i1, i2 ]);
-
-                        if (p) {
-                            if ((d0 === 0) && (d1 === 0)) {
-                                appendOnSide((d2 > 0) ? pos : neg, p);
-                            } else if ((d0 === 0) && (d2 === 0)) {
-                                appendOnSide((d1 > 0) ? pos : neg, p);
-                            } else if ((d1 === 0) && (d2 === 0)) {
-                                appendOnSide((d0 > 0) ? pos : neg, p);
-                            } else {
-                                const isPos = (i0 ? d0 : d1) > 0;
-                                const dst0 = isPos ? pos : neg;
-                                const dst1 = isPos ? neg : pos;
-                                const i = tmpIntersections;
-                                i[0] = i0;
-                                i[1] = i1;
-                                i[2] = i2;
-                                const ref = tmpReferences;
-                                if (i0) {
-                                    ref[0] = 0; ref[1] = 1; ref[2] = 2;
-                                } else {
-                                    ref[0] = 1; ref[1] = 2; ref[2] = 0;
-                                }
-                                if (i[ref[1]]) {
-                                    appendOnSide(dst0, [ p[ref[0]], i[ref[0]], p[ref[2]] ]);
-                                    appendOnSide(dst0, [ i[ref[0]], i[ref[1]], p[ref[2]] ]);
-                                    appendOnSide(dst1, [ i[ref[0]], p[ref[1]], i[ref[1]] ]);
-                                } else {
-                                    appendOnSide(dst0, [ p[ref[0]], i[ref[0]], i[ref[2]] ]);
-                                    appendOnSide(dst1, [ i[ref[0]], p[ref[1]], p[ref[2]] ]);
-                                    appendOnSide(dst1, [ i[ref[0]], p[ref[2]], i[ref[2]] ]);
-                                }
+                            if (((o0y > i0y) !== (o1y > i0y)) && (dx < (dy * oDx / oDy))) {
+                                inside = !inside;
                             }
                         }
-                    } else if (p) {
-                        if ((d0 >= 0) && (d1 >= 0) && (d2 >= 0)) {
-                            appendOnSide(pos, p);
-                        } else if ((d0 <= 0) && (d1 <= 0) && (d2 <= 0)) {
-                            appendOnSide(neg, p);
-                        } else {
-                            debugger;
+                        if (! inside) {
+                            return false;
+                        }
+                    }
+
+                    return true;
+                };
+
+                const pos = { indices: [ ], normals: [ ] };
+                const neg = (! cfg.onlyPosSliceWithUV) && { indices: [ ], normals: [ ] };
+
+                const appendOnSide = (dst, indices, normal) => {
+                    if (dst) {
+                        const p0 = indexedPositions[indices[0]];
+                        normal ||= math.normalizeVec3(math.cross3Vec3(math.subVec3(indexedPositions[indices[1]], p0, tempVec3a),
+                                                                      math.subVec3(indexedPositions[indices[2]], p0, tempVec3b),
+                                                                      tempVec3a),
+                                                      tempVec3a);
+
+                        for (let i = 0; i < 3; ++i) {
+                            dst.indices.push(indices[i]);
+                            dst.normals.push(normal[0], normal[1], normal[2]);
+                        }
+                    }
+                };
+
+                const setVertex = (i, dst) => {
+                    const idx = mesh.indices[i] * 3;
+                    dst[0] = mesh.positions[idx + 0];
+                    dst[1] = mesh.positions[idx + 1];
+                    dst[2] = mesh.positions[idx + 2];
+                    return dst;
+                };
+
+                for (let faceIdx = 0; faceIdx < mesh.indices.length; faceIdx += 3) {
+                    const p0 = setVertex(faceIdx + 0, triangle[0]);
+                    const p1 = setVertex(faceIdx + 1, triangle[1]);
+                    const p2 = setVertex(faceIdx + 2, triangle[2]);
+
+                    if (math.compareVec3(p0, p1) || math.compareVec3(p1, p2) || math.compareVec3(p2, p0)) {
+                        continue; // skip degenerate triangle
+                    }
+
+                    const d0 = planeDist + math.dotVec3(planeN, p0);
+                    const d1 = planeDist + math.dotVec3(planeN, p1);
+                    const d2 = planeDist + math.dotVec3(planeN, p2);
+
+                    if ((d0 !== 0) || (d1 !== 0) || (d2 !== 0)) {
+                        const i0 = (d0 * d1 <= 0) && addPosition(math.lerpVec3(d0 / (d0 - d1), 0, 1, p0, p1, tempVec3a), true);
+                        const i1 = (d1 * d2 <= 0) && addPosition(math.lerpVec3(d1 / (d1 - d2), 0, 1, p1, p2, tempVec3a), true);
+                        const i2 = (d2 * d0 <= 0) && addPosition(math.lerpVec3(d2 / (d2 - d0), 0, 1, p2, p0, tempVec3a), true);
+
+                        const p = (! cfg.onlyPosSliceWithUV) && tmpPositions;
+                        if (p) {
+                            p[0] = addPosition(p0);
+                            p[1] = addPosition(p1);
+                            p[2] = addPosition(p2);
+                        }
+
+                        if (i0 ? (i1 || i2) : (i1 && i2)) { // triangle intersected by the section plane
+                            unsortedSegment.push(i0 ? [ i0, i1 || i2 ] : [ i1, i2 ]);
+
+                            if (p) {
+                                if ((d0 === 0) && (d1 === 0)) {
+                                    appendOnSide((d2 > 0) ? pos : neg, p);
+                                } else if ((d0 === 0) && (d2 === 0)) {
+                                    appendOnSide((d1 > 0) ? pos : neg, p);
+                                } else if ((d1 === 0) && (d2 === 0)) {
+                                    appendOnSide((d0 > 0) ? pos : neg, p);
+                                } else {
+                                    const isPos = (i0 ? d0 : d1) > 0;
+                                    const dst0 = isPos ? pos : neg;
+                                    const dst1 = isPos ? neg : pos;
+                                    const i = tmpIntersections;
+                                    i[0] = i0;
+                                    i[1] = i1;
+                                    i[2] = i2;
+                                    const ref = tmpReferences;
+                                    if (i0) {
+                                        ref[0] = 0; ref[1] = 1; ref[2] = 2;
+                                    } else {
+                                        ref[0] = 1; ref[1] = 2; ref[2] = 0;
+                                    }
+                                    if (i[ref[1]]) {
+                                        appendOnSide(dst0, [ p[ref[0]], i[ref[0]], p[ref[2]] ]);
+                                        appendOnSide(dst0, [ i[ref[0]], i[ref[1]], p[ref[2]] ]);
+                                        appendOnSide(dst1, [ i[ref[0]], p[ref[1]], i[ref[1]] ]);
+                                    } else {
+                                        appendOnSide(dst0, [ p[ref[0]], i[ref[0]], i[ref[2]] ]);
+                                        appendOnSide(dst1, [ i[ref[0]], p[ref[1]], p[ref[2]] ]);
+                                        appendOnSide(dst1, [ i[ref[0]], p[ref[2]], i[ref[2]] ]);
+                                    }
+                                }
+                            }
+                        } else if (p) {
+                            if ((d0 >= 0) && (d1 >= 0) && (d2 >= 0)) {
+                                appendOnSide(pos, p);
+                            } else if ((d0 <= 0) && (d1 <= 0) && (d2 <= 0)) {
+                                appendOnSide(neg, p);
+                            } else {
+                                debugger;
+                            }
                         }
                     }
                 }
-            }
 
-            const endpointLoops = [ ];
-            while (unsortedSegment.length > 0) {
-                endpointLoops.push([ unsortedSegment[0][0], unsortedSegment[0][1] ]);
-                const curEndpoints = endpointLoops[endpointLoops.length - 1];
-                unsortedSegment.splice(0, 1);
+                const endpointLoops = [ ];
                 while (unsortedSegment.length > 0) {
-                    const lastPoint = indexedPositions[curEndpoints[curEndpoints.length - 1]];
-                    const closest = { distSq: sqDistVec3(indexedPositions[curEndpoints[0]], lastPoint), idx: -1, side: -1 };
-                    unsortedSegment.forEach((seg, i) => {
-                        const distSq0 = sqDistVec3(indexedPositions[seg[0]], lastPoint);
-                        const distSq1 = sqDistVec3(indexedPositions[seg[1]], lastPoint);
-                        const distSq = Math.min(distSq0, distSq1);
-                        if (closest.distSq > distSq) {
-                            closest.distSq = distSq;
-                            closest.idx = i;
-                            closest.side = (distSq1 < distSq0) ? 1 : 0;
-                        }
-                    });
+                    endpointLoops.push([ unsortedSegment[0][0], unsortedSegment[0][1] ]);
+                    const curEndpoints = endpointLoops[endpointLoops.length - 1];
+                    unsortedSegment.splice(0, 1);
+                    while (unsortedSegment.length > 0) {
+                        const lastPoint = indexedPositions[curEndpoints[curEndpoints.length - 1]];
+                        const closest = { distSq: sqDistVec3(indexedPositions[curEndpoints[0]], lastPoint), idx: -1, side: -1 };
+                        unsortedSegment.forEach((seg, i) => {
+                            const distSq0 = sqDistVec3(indexedPositions[seg[0]], lastPoint);
+                            const distSq1 = sqDistVec3(indexedPositions[seg[1]], lastPoint);
+                            const distSq = Math.min(distSq0, distSq1);
+                            if (closest.distSq > distSq) {
+                                closest.distSq = distSq;
+                                closest.idx = i;
+                                closest.side = (distSq1 < distSq0) ? 1 : 0;
+                            }
+                        });
 
-                    if (closest.distSq < 1e-20) {
-                        const nextSegment = (closest.idx >= 0) && unsortedSegment[closest.idx];
-                        indexedPositions[nextSegment ? nextSegment[closest.side] : curEndpoints[0]] = lastPoint; // move the split face's (above) vertex to lastPoint, to not introduce gaps
-                        if (nextSegment) {
-                            unsortedSegment.splice(closest.idx, 1);
-                            const nextEnd = nextSegment[1 - closest.side];
-                            if (sqDistVec3(indexedPositions[nextEnd], indexedPositions[curEndpoints[0]]) > 1e-20) {
-                                curEndpoints.push(nextEnd);
+                        if (closest.distSq < 1e-20) {
+                            const nextSegment = (closest.idx >= 0) && unsortedSegment[closest.idx];
+                            indexedPositions[nextSegment ? nextSegment[closest.side] : curEndpoints[0]] = lastPoint; // move the split face's (above) vertex to lastPoint, to not introduce gaps
+                            if (nextSegment) {
+                                unsortedSegment.splice(closest.idx, 1);
+                                const nextEnd = nextSegment[1 - closest.side];
+                                if (sqDistVec3(indexedPositions[nextEnd], indexedPositions[curEndpoints[0]]) > 1e-20) {
+                                    curEndpoints.push(nextEnd);
+                                } else {
+                                    break;
+                                }
                             } else {
                                 break;
                             }
                         } else {
+                            endpointLoops.pop(); // Could not find a matching segment. Discard a loop that cannot be closed.
                             break;
                         }
-                    } else {
-                        endpointLoops.pop(); // Could not find a matching segment. Discard a loop that cannot be closed.
-                        break;
-                    }
-                }
-            }
-
-            const loops = endpointLoops.filter(endPoints => endPoints.length > 2).map((endPoints, idx) => {
-                let doubleArea = 0;
-                const aabb = math.collapseAABB2(math.AABB2());
-                for (let i = 0; i < endPoints.length; i++) {
-                    getCoord2D(endPoints[i], tempVec2a);
-                    math.expandAABB2Point2(aabb, tempVec2a);
-                    getCoord2D(endPoints[(i + 1) % endPoints.length], tempVec2b);
-                    doubleArea += (tempVec2a[0] * tempVec2b[1] - tempVec2b[0] * tempVec2a[1]);
-                }
-                return {
-                    boundingBox: aabb,
-                    doubleArea: Math.abs(doubleArea),
-                    endPoints: endPoints
-                };
-            }).sort((a, b) => b.doubleArea - a.doubleArea);
-
-            while (loops.length > 0) {
-                const vertices2D = [ ];
-                const vertices3D = [ ];
-
-                const appendLoopVertices = loop => loop.endPoints.forEach(endpoint2D => {
-                    getCoord2D(endpoint2D, tempVec2a);
-                    vertices2D.push(tempVec2a[0], tempVec2a[1]);
-                    vertices3D.push(endpoint2D);
-                });
-
-                const outerLoop = loops.shift();
-                appendLoopVertices(outerLoop);
-
-                const innerLoops = [ ];
-                let innerLoopIdx = 0;
-                while (innerLoopIdx < loops.length) {
-                    const loop = loops[innerLoopIdx];
-                    if (isLoopInside(loop, outerLoop) && innerLoops.every(inner => !isLoopInside(loop, inner))) {
-                        loop.index = vertices2D.length / 2;
-                        appendLoopVertices(loop);
-                        innerLoops.push(loop);
-                        loops.splice(innerLoopIdx, 1);
-                    } else {
-                        ++innerLoopIdx;
                     }
                 }
 
-                // Triangulate
-                const triangles = earcut(vertices2D, innerLoops.map(loop => loop.index));
+                const loops = endpointLoops.filter(endPoints => endPoints.length > 2).map((endPoints, idx) => {
+                    let doubleArea = 0;
+                    const aabb = math.collapseAABB2(math.AABB2());
+                    for (let i = 0; i < endPoints.length; i++) {
+                        getCoord2D(endPoints[i], tempVec2a);
+                        math.expandAABB2Point2(aabb, tempVec2a);
+                        getCoord2D(endPoints[(i + 1) % endPoints.length], tempVec2b);
+                        doubleArea += (tempVec2a[0] * tempVec2b[1] - tempVec2b[0] * tempVec2a[1]);
+                    }
+                    return {
+                        boundingBox: aabb,
+                        doubleArea: Math.abs(doubleArea),
+                        endPoints: endPoints
+                    };
+                }).sort((a, b) => b.doubleArea - a.doubleArea);
 
-                for (let i = 0; i < triangles.length; i += 3) {
-                    const ti = tmpIntersections;
-                    ti[0] = vertices3D[triangles[i + 0]];
-                    ti[1] = vertices3D[triangles[i + 1]];
-                    ti[2] = vertices3D[triangles[i + 2]];
-                    const v0 = indexedPositions[ti[0]];
-                    math.subVec3(indexedPositions[ti[1]], v0, tempVec3b);
-                    math.subVec3(indexedPositions[ti[2]], v0, tempVec3c);
-                    math.normalizeVec3(math.cross3Vec3(tempVec3b, tempVec3c, tempVec3c), tempVec3c);
-                    const facedPositively = math.dotVec3(tempVec3c, planeN) <= 0;
-                    appendOnSide(facedPositively ? pos : neg, ti, tempVec3c);
-                    const tmp = ti[0]; ti[0] = ti[2]; ti[2] = tmp;
-                    appendOnSide(facedPositively ? neg : pos, ti, math.negateVec3(tempVec3c, tempVec3c));
+                while (loops.length > 0) {
+                    const vertices2D = [ ];
+                    const vertices3D = [ ];
+
+                    const appendLoopVertices = loop => loop.endPoints.forEach(endpoint2D => {
+                        getCoord2D(endpoint2D, tempVec2a);
+                        vertices2D.push(tempVec2a[0], tempVec2a[1]);
+                        vertices3D.push(endpoint2D);
+                    });
+
+                    const outerLoop = loops.shift();
+                    appendLoopVertices(outerLoop);
+
+                    const innerLoops = [ ];
+                    let innerLoopIdx = 0;
+                    while (innerLoopIdx < loops.length) {
+                        const loop = loops[innerLoopIdx];
+                        if (isLoopInside(loop, outerLoop) && innerLoops.every(inner => !isLoopInside(loop, inner))) {
+                            loop.index = vertices2D.length / 2;
+                            appendLoopVertices(loop);
+                            innerLoops.push(loop);
+                            loops.splice(innerLoopIdx, 1);
+                        } else {
+                            ++innerLoopIdx;
+                        }
+                    }
+
+                    // Triangulate
+                    const triangles = earcut(vertices2D, innerLoops.map(loop => loop.index));
+
+                    for (let i = 0; i < triangles.length; i += 3) {
+                        const ti = tmpIntersections;
+                        ti[0] = vertices3D[triangles[i + 0]];
+                        ti[1] = vertices3D[triangles[i + 1]];
+                        ti[2] = vertices3D[triangles[i + 2]];
+                        const v0 = indexedPositions[ti[0]];
+                        math.subVec3(indexedPositions[ti[1]], v0, tempVec3b);
+                        math.subVec3(indexedPositions[ti[2]], v0, tempVec3c);
+                        math.normalizeVec3(math.cross3Vec3(tempVec3b, tempVec3c, tempVec3c), tempVec3c);
+                        const facedPositively = math.dotVec3(tempVec3c, planeN) <= 0;
+                        appendOnSide(facedPositively ? pos : neg, ti, tempVec3c);
+                        const tmp = ti[0]; ti[0] = ti[2]; ti[2] = tmp;
+                        appendOnSide(facedPositively ? neg : pos, ti, math.negateVec3(tempVec3c, tempVec3c));
+                    }
                 }
-            }
 
-            const side = src => src && (src.indices.length > 0) && (function() {
-                const positions = [ ];
-                const uv = cfg.onlyPosSliceWithUV && [ ];
-                src.indices.forEach(idx => {
-                    const P = indexedPositions[idx];
-                    positions.push(P[0], P[1], P[2]);
-                    uv && uv.push(P[3], P[4]);
-                });
-                return { indices: iota(src.indices.length), positions: positions, normals: src.normals, uv: uv };
-            })();
-            return { pos: side(pos), neg: side(neg) };
+                const side = src => src && (src.indices.length > 0) && (function() {
+                    const positions = [ ];
+                    const uv = cfg.onlyPosSliceWithUV && [ ];
+                    src.indices.forEach(idx => {
+                        const P = indexedPositions[idx];
+                        positions.push(P[0], P[1], P[2]);
+                        uv && uv.push(P[3], P[4]);
+                    });
+                    return { indices: iota(src.indices.length), positions: positions, normals: src.normals, uv: uv };
+                })();
+                return { pos: side(pos), neg: side(neg) };
+            };
         };
-    };
-})();
+    })(),
+});
 
 export {math};

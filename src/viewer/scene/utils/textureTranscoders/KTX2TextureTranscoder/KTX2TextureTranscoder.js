@@ -16,6 +16,9 @@ import {
     RGBAFormat,
     sRGBEncoding
 } from "../../../constants/constants.js";
+/** @import { Viewer } from "../../../../Viewer.js" */
+/** @import { Texture2D } from "../../../webgl/Texture2D.js" */
+/** @import { TextureTranscoder } from "../TextureTranscoder.js" */
 
 const KTX2TransferSRGB = 2;
 const KTX2_ALPHA_PREMULTIPLIED = 1;
@@ -233,14 +236,15 @@ class KTX2TextureTranscoder {
     /**
      * Creates a new KTX2TextureTranscoder.
      *
-     * @param {Viewer} viewer The Viewer that our KTX2TextureTranscoder will be used with. This KTX2TextureTranscoder
+     * @param {Object} cfg KTX2TextureTranscoder configuration.
+     * @param {Viewer} cfg.viewer The Viewer that our KTX2TextureTranscoder will be used with. This KTX2TextureTranscoder
      * must only be used to transcode textures for this Viewer. This is because the Viewer's capabilities will decide
      * what target GPU formats this KTX2TextureTranscoder will transcode to.
-     * @param {String} [transcoderPath="https://cdn.jsdelivr.net/npm/@xeokit/xeokit-sdk/dist/basis/"] Path to the Basis
+     * @param {String} [cfg.transcoderPath="https://cdn.jsdelivr.net/npm/@xeokit/xeokit-sdk/dist/basis/"] Path to the Basis
      * transcoder module that internally does the heavy lifting for our KTX2TextureTranscoder. If we omit this configuration,
      * then our KTX2TextureTranscoder will load it from ````https://cdn.jsdelivr.net/npm/@xeokit/xeokit-sdk/dist/basis/```` by
      * default. Therefore, make sure your application is connected to the internet if you wish to use the default transcoder path.
-     * @param {Number} [workerLimit] The maximum number of Workers to use for transcoding.
+     * @param {Number} [cfg.workerLimit] The maximum number of Workers to use for transcoding.
      */
     constructor({viewer, transcoderPath, workerLimit}) {
 

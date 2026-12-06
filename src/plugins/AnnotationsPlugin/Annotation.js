@@ -2,6 +2,8 @@ import { Marker } from "../../viewer/scene/marker/Marker.js";
 import { math } from '../../viewer/scene/math/math.js';
 import { utils } from "../../viewer/scene/utils.js";
 import { addContextMenuListener } from '../lib/html/MenuEvent.js';
+/** @import { PickResult } from "../../viewer/scene/webgl/PickResult.js" */
+/** @import { AnnotationsPlugin } from "./AnnotationsPlugin.js" */
 
 const tempVec3a = math.vec3();
 const tempVec3b = math.vec3();

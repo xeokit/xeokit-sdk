@@ -1,3 +1,5 @@
+/** @import { Texture2D } from "../../webgl/Texture2D.js" */
+
 /**
  * Transcodes texture data.
  *

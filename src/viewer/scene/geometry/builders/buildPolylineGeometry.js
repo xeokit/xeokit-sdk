@@ -1,4 +1,6 @@
 import {utils} from '../../utils.js';
+/** @import { Curve } from "../../paths/Curve.js" */
+/** @import { ReadableGeometryConfiguration } from "../ReadableGeometry.js" */
 
 /**
  * @typedef {Object} buildPolylineGeometryConfiguration
@@ -64,7 +66,7 @@ import {utils} from '../../utils.js';
  *
  * @function buildPolylineGeometry
  * @param {buildPolylineGeometryConfiguration} [cfg] Configs
- * @returns {Object} Configuration for a {@link Geometry} subtype.
+ * @returns {ReadableGeometryConfiguration} Configuration for a {@link Geometry} subtype.
  */
 function buildPolylineGeometry(cfg = {}) {
 
@@ -91,7 +93,7 @@ function buildPolylineGeometry(cfg = {}) {
 /**
  * @typedef {Object} buildPolylineGeometryFromCurveConfiguration
  * @property {String} [id] Optional ID, unique among all components in the parent {@link Scene}, generated automatically when omitted.
- * @property {Object} [curve]  Curve for which polyline will be created.
+ * @property {Curve} curve  Curve for which polyline will be created.
  * @property {Number} [divisions]  The number of divisions.
  */
 
@@ -200,7 +202,7 @@ function buildPolylineGeometry(cfg = {}) {
  *
  * @function buildPolylineGeometryFromCurve
  * @param {buildPolylineGeometryFromCurveConfiguration} [cfg] Configs
- * @returns {Object} Configuration for a {@link Geometry} subtype.
+ * @returns {ReadableGeometryConfiguration} Configuration for a {@link Geometry} subtype.
  */
 function buildPolylineGeometryFromCurve(cfg = {}) {
 

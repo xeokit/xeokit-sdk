@@ -6,6 +6,7 @@ import {
     ReadableGeometry,
     Texture
 } from "../../viewer/index.js";
+/** @import { Component } from "../../viewer/scene/Component.js" */
 
 /**
  * @param {Component} scene 

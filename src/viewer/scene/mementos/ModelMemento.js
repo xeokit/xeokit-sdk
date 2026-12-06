@@ -1,5 +1,7 @@
 import {math} from "../math/math.js";
 import {utils} from "../utils.js";
+/** @import { MetaModel } from "../../metadata/MetaModel.js" */
+/** @import { Scene } from "../scene/Scene.js" */
 
 const color = math.vec3();
 

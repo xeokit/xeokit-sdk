@@ -5,6 +5,7 @@ import {Texture} from "../../viewer/scene/materials/Texture.js";
 import {core} from "../../viewer/scene/core.js";
 import {worldToRTCPositions} from "../../viewer/scene/math/rtcCoords.js";
 import {math} from "../../viewer/scene/math/math.js";
+/** @import { Node } from "../../viewer/scene/nodes/Node.js" */
 
 const tempVec3a = math.vec3();
 

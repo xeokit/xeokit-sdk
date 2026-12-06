@@ -2,6 +2,7 @@ import {Queue} from './utils/Queue.js';
 import {Map} from './utils/Map.js';
 import {stats} from './stats.js';
 import {utils} from './utils.js';
+/** @import { Scene } from "./scene/Scene.js" */
 
 const scenesRenderInfo = {}; // Used for throttling FPS for each Scene
 const sceneIDMap = new Map(); // Ensures unique scene IDs

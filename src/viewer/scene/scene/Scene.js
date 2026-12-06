@@ -83,6 +83,30 @@ function getEntityIDMap(scene, entityIds) {
  */
 
 /**
+ * Events that a {@link Scene} fires. Each property is an event name. The type of the property is the type of the value that the event passes to its callbacks.
+ *
+ * @typedef {Object} SceneEvents
+ * @property {String} modelLoaded Fired when a model is loaded. The value is the model ID.
+ * @property {String} modelUnloaded Fired when a model is unloaded. The value is the model ID.
+ * @property {{sceneId: (String|Number), pass: Number}} rendering Fired when the Scene is about to render a frame.
+ * @property {{sceneId: (String|Number), pass: Number}} rendered Fired when the Scene rendered a frame.
+ * @property {Entity} objectVisibility Fired when the visibility of an object changes.
+ * @property {Entity} objectXRayed Fired when the X-ray state of an object changes.
+ * @property {Entity} objectSelected Fired when the selection state of an object changes.
+ * @property {TickEvent} tick Fired on each iteration of the game loop.
+ * @property {SectionPlane} sectionPlaneCreated Fired when a {@link SectionPlane} is created.
+ * @property {SectionPlane} sectionPlaneDestroyed Fired when a {@link SectionPlane} is destroyed.
+ * @property {Bitmap} bitmapCreated Fired when a {@link Bitmap} is created.
+ * @property {Bitmap} bitmapDestroyed Fired when a {@link Bitmap} is destroyed.
+ * @property {LineSet} lineSetCreated Fired when a {@link LineSet} is created.
+ * @property {LineSet} lineSetDestroyed Fired when a {@link LineSet} is destroyed.
+ * @property {PickResult} picked Fired when {@link Scene#pick} picks something.
+ * @property {String} log Fired when a component within this Scene logs a debug message.
+ * @property {String} warn Fired when a component within this Scene logs a warning.
+ * @property {String} error Fired when a component within this Scene logs an error.
+ */
+
+/**
  * @desc Contains the components that comprise a 3D scene.
  *
  * * A {@link Viewer} has a single Scene, which it provides in {@link Viewer#scene}.
@@ -342,6 +366,8 @@ function getEntityIDMap(scene, entityIds) {
  * See {@link Texture} for more information on texture encoding and gamma.
  *
  * @class Scene
+ *
+ * @extends {Component<SceneEvents>}
  */
 class Scene extends Component {
 

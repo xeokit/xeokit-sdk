@@ -62,6 +62,14 @@ const VBO_BATCHED = 1;
 const DTX = 2;
 
 /**
+ * Events that a {@link SceneModel} fires. Each property is an event name. The type of the property is the type of the value that the event passes to its callbacks.
+ *
+ * @typedef {Object} SceneModelEvents
+ * @property {true} loaded Fired when the model is loaded. The value is ````true````.
+ * @property {String} error Fired when the model fails to load. The value is the error message.
+ */
+
+/**
  * @desc A high-performance model representation for efficient rendering and low memory usage.
  *
  * # Examples
@@ -1074,7 +1082,9 @@ const DTX = 2;
  * });
  * ````
  *
- * @implements {Entity}
+ * @implements {Omit<Entity, "originalSystemId" | "parent" | "model" | "offset" | "getEachVertex" | "getGeometryData" | "volume" | "surfaceArea">} The {@link Entity} members that this class does not have are left out.
+ *
+ * @extends {Component<SceneModelEvents>}
  */
 export class SceneModel extends Component {
 

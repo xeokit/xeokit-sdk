@@ -2,6 +2,7 @@ import {Plugin} from "../../viewer/Plugin.js";
 import {Viewer} from "../../viewer/Viewer.js";
 import {AngleMeasurement} from "./AngleMeasurement.js";
 import {AngleMeasurementsMouseControl} from "./AngleMeasurementsMouseControl.js";
+/** @import { Entity } from "../../viewer/scene/Entity.js" */
 
 /**
  * {@link Viewer} plugin for measuring angles.
@@ -273,6 +274,33 @@ import {AngleMeasurementsMouseControl} from "./AngleMeasurementsMouseControl.js"
  * @property {string} [defaultColor=null] The default color of the dots, wire and label.
  * @property {boolean} [defaultLabelsVisible=true] The default value of {@link AngleMeasurement.labelsVisible}.
  * @property {number} [zIndex] If set, the wires, dots and labels will have this zIndex (+1 for dots and +2 for labels).
+ */
+/**
+ * Event fired by {@link AngleMeasurementsPlugin} when the user opens the context menu on an {@link AngleMeasurement}.
+ *
+ * @typedef {Object} AngleMeasurementContextMenuEvent
+ * @property {AngleMeasurementsPlugin} plugin The plugin.
+ * @property {AngleMeasurement} angleMeasurement The measurement.
+ * @property {AngleMeasurement} measurement The measurement.
+ * @property {MouseEvent} event The original mouse event.
+ */
+
+/**
+ * Events that an {@link AngleMeasurementsPlugin} fires. Each property is an event name. The type of the property is the type of the value that the event passes to its callbacks.
+ *
+ * @typedef {Object} AngleMeasurementsPluginEvents
+ * @property {AngleMeasurementMouseOverEvent} mouseOver Fired when the mouse enters an {@link AngleMeasurement}.
+ * @property {AngleMeasurementMouseLeaveEvent} mouseLeave Fired when the mouse leaves an {@link AngleMeasurement}.
+ * @property {AngleMeasurementContextMenuEvent} contextMenu Fired when the user opens the context menu on an {@link AngleMeasurement}.
+ * @property {AngleMeasurement} measurementStart Fired when the user starts a measurement.
+ * @property {AngleMeasurement} measurementEnd Fired when the user completes a measurement.
+ * @property {AngleMeasurement} measurementCancel Fired when the user cancels a measurement.
+ * @property {AngleMeasurement} measurementCreated Fired when a measurement is created.
+ * @property {AngleMeasurement} measurementDestroyed Fired when a measurement is destroyed.
+ */
+
+/**
+ * @extends {Plugin<AngleMeasurementsPluginEvents>}
  */
 export class AngleMeasurementsPlugin extends Plugin {
 

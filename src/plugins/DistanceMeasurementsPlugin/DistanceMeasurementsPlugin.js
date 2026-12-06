@@ -3,6 +3,8 @@ import { Viewer } from "../../viewer/Viewer.js";
 import { PointerCircle } from "../../extras/PointerCircle/PointerCircle.js";
 import { DistanceMeasurement } from "./DistanceMeasurement.js";
 import { DistanceMeasurementsMouseControl } from "./DistanceMeasurementsMouseControl.js";
+/** @import { Entity } from "../../viewer/scene/Entity.js" */
+/** @import { DistanceMeasurementsControl } from "./DistanceMeasurementsControl.js" */
 
 /**
  * {@link Viewer} plugin for measuring point-to-point distances.
@@ -320,6 +322,23 @@ import { DistanceMeasurementsMouseControl } from "./DistanceMeasurementsMouseCon
  * @property {number} [zIndex] If set, the wires, dots and labels will have this zIndex (+1 for dots and +2 for labels).
  * @property {boolean} [defaultLabelsOnWires=true] The default value of the DistanceMeasurements `labelsOnWires` property.
  * @property {PointerLens} [pointerLens] A PointerLens to help the user position the pointer. This can be shared with other plugins.
+ */
+/**
+ * Events that a {@link DistanceMeasurementsPlugin} fires. Each property is an event name. The type of the property is the type of the value that the event passes to its callbacks.
+ *
+ * @typedef {Object} DistanceMeasurementsPluginEvents
+ * @property {DistanceMeasurementMouseOverEvent} mouseOver Fired when the mouse enters a {@link DistanceMeasurement}.
+ * @property {DistanceMeasurementMouseLeaveEvent} mouseLeave Fired when the mouse leaves a {@link DistanceMeasurement}.
+ * @property {DistanceMeasurementMouseContextMenuEvent} contextMenu Fired when the user opens the context menu on a {@link DistanceMeasurement}.
+ * @property {DistanceMeasurement} measurementStart Fired when the user starts a measurement.
+ * @property {DistanceMeasurement} measurementEnd Fired when the user completes a measurement.
+ * @property {DistanceMeasurement} measurementCancel Fired when the user cancels a measurement.
+ * @property {DistanceMeasurement} measurementCreated Fired when a measurement is created.
+ * @property {DistanceMeasurement} measurementDestroyed Fired when a measurement is destroyed.
+ */
+
+/**
+ * @extends {Plugin<DistanceMeasurementsPluginEvents>}
  */
 class DistanceMeasurementsPlugin extends Plugin {
   /**

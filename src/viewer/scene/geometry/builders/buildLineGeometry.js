@@ -1,4 +1,5 @@
 import {utils} from '../../utils.js';
+/** @import { ReadableGeometryConfiguration } from "../ReadableGeometry.js" */
 
 /**
  * @typedef {Object} buildLineGeometryConfiguration
@@ -192,7 +193,7 @@ import {utils} from '../../utils.js';
  *
  * @function buildLineGeometry
  * @param {buildLineGeometryConfiguration} [cfg] Configs
- * @returns {Object} Configuration for a {@link Geometry} subtype.
+ * @returns {ReadableGeometryConfiguration} Configuration for a {@link Geometry} subtype.
  */
 function buildLineGeometry(cfg = {}) {
 

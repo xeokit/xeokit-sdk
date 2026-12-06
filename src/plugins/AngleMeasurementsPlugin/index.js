@@ -6,6 +6,7 @@ export * from "./AngleMeasurementsTouchControl.js";
 import {Component} from "../../viewer/scene/Component.js";
 import {math} from "../../viewer/scene/math/math.js";
 import {activateDraggableDots} from "../lib/ui/index.js";
+/** @import { AngleMeasurement } from "./AngleMeasurement.js" */
 
 class AngleMeasurementEditControl extends Component {
 

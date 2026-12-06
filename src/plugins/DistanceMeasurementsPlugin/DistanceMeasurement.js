@@ -1,6 +1,7 @@
 import {Dot3D, Label3D, Wire3D} from "../lib/ui/index.js";
 import {math} from "../../viewer/scene/math/math.js";
 import {Component} from "../../viewer/scene/Component.js";
+/** @import { DistanceMeasurementsPlugin } from "./DistanceMeasurementsPlugin.js" */
 
 const tmpVec3a = math.vec3();
 const tmpVec3b = math.vec3();

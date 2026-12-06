@@ -1,6 +1,7 @@
 import {math} from '../math/math.js';
 import {Component} from '../Component.js';
 import {RenderState} from '../webgl/RenderState.js';
+/** @import { Camera } from "./Camera.js" */
 
 /**
  * @desc Defines a custom projection for a {@link Camera} as a custom 4x4 matrix..

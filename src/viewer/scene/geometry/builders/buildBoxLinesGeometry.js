@@ -1,4 +1,5 @@
 import {utils} from '../../utils.js';
+/** @import { ReadableGeometryConfiguration } from "../ReadableGeometry.js" */
 
 /**
  * @typedef {Object} buildBoxLinesGeometryConfiguration
@@ -44,7 +45,7 @@ import {utils} from '../../utils.js';
  *
  * @function buildBoxLinesGeometry
  * @param {buildBoxLinesGeometryConfiguration} [cfg] Configs
- * @returns {Object} Configuration for a {@link Geometry} subtype.
+ * @returns {ReadableGeometryConfiguration} Configuration for a {@link Geometry} subtype.
  */
 function buildBoxLinesGeometry(cfg = {}) {
 
@@ -227,7 +228,7 @@ function buildBoxLinesGeometry(cfg = {}) {
  *
  * @function buildBoxLinesGeometryFromAABB
  * @param {buildBoxLinesGeometryFromAABBConfiguration} [cfg] Configs
- * @returns {Object} Configuration for a {@link Geometry} subtype.
+ * @returns {ReadableGeometryConfiguration} Configuration for a {@link Geometry} subtype.
  */
 function buildBoxLinesGeometryFromAABB(cfg = {}){
     return buildBoxLinesGeometry({

@@ -365,6 +365,27 @@ const treeViews = [];
  * @property {(node1: TreeViewNode, node2: TreeViewNode) => number} [elevationSortFunction] Optional function to replace the default elevation sort function. The function should take two nodes and return -1, 0 or 1.
  * @property {(node1: TreeViewNode, node2: TreeViewNode) => number} [defaultSortFunction] Optional function to replace the default sort function. The function should take two nodes and return -1, 0 or 1.
  */
+/**
+ * Event fired by {@link TreeViewPlugin} when the user interacts with a node.
+ *
+ * @typedef {Object} TreeViewNodeEvent
+ * @property {MouseEvent} event The original mouse event.
+ * @property {Viewer} viewer The Viewer.
+ * @property {TreeViewPlugin} treeViewPlugin The plugin.
+ * @property {TreeViewNode} treeViewNode The node.
+ */
+
+/**
+ * Events that a {@link TreeViewPlugin} fires. Each property is an event name. The type of the property is the type of the value that the event passes to its callbacks.
+ *
+ * @typedef {Object} TreeViewPluginEvents
+ * @property {TreeViewNodeEvent} contextmenu Fired when the user opens the context menu on a node.
+ * @property {TreeViewNodeEvent} nodeTitleClicked Fired when the user clicks the title of a node.
+ */
+
+/**
+ * @extends {Plugin<TreeViewPluginEvents>}
+ */
 export class TreeViewPlugin extends Plugin {
 
     /**

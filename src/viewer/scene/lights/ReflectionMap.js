@@ -1,5 +1,6 @@
 import {CubeTexture} from './CubeTexture.js';
 /** @import { CubeTextureConfiguration } from './CubeTexture.js' */
+/** @import { Component } from "../Component.js" */
 
 /**
  * @desc A reflection cube map.

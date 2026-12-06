@@ -1,3 +1,6 @@
+/** @import { PickResult } from "./PickResult.js" */
+/** @import { Entity } from "../Entity.js" */
+
 /**
  * @desc A pickable {@link Scene} element.
  *
@@ -49,7 +52,7 @@ class Pickable {
 
     /**
      * Delegates an {@link Entity} as representing what was actually picked in place of this Pickable.
-     * @returns {PerformanceNode}
+     * @returns {Entity}
      */
     delegatePickedEntity() {
         return this.parent;

@@ -25,6 +25,8 @@ import {geometryCompressionUtils} from '../math/geometryCompressionUtils.js';
 import {RenderFlags} from "../webgl/RenderFlags.js";
 import {stats} from '../stats.js';
 import {Map} from "../utils/Map.js";
+/** @import { EdgeMaterial } from "../materials/EdgeMaterial.js" */
+/** @import { Entity } from "../Entity.js" */
 
 const obb = math.OBB3();
 const angleAxis = math.vec4();
@@ -226,6 +228,9 @@ const renderersCache = { };
  * @property {Number} [renderOrder=0] Specifies the rendering order for this Mesh. This is used to control the order in which
  * Meshes are drawn when they have transparent objects, to give control over the order in which those objects are blended within the transparent
  * render pass.
+ */
+/**
+ * @implements {Omit<Entity, "parent" | "origin" | "model" | "getEachVertex" | "getGeometryData" | "volume" | "surfaceArea">} The {@link Entity} members that Mesh does not have, or has with another type, are left out.
  */
 export class Mesh extends Component {
 
@@ -1904,7 +1909,7 @@ export class Mesh extends Component {
 
     /**
      * @private
-     * @returns {PerformanceNode}
+     * @returns {Entity}
      */
     delegatePickedEntity() {
         return this;
