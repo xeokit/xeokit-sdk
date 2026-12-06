@@ -4,11 +4,12 @@
   "description": "Generates TypeScript declarations from the JSDoc comments in src/ and normalizes them for a comparison with types/.",
   "scripts": {
     "generate": "tsc --project tsconfig.js.json",
-    "normalize": "cd ../.. && eslint --config scripts/declarations/eslint.config.mjs --fix gen-types types"
+    "normalize": "cd ../.. && eslint --config scripts/declarations/eslint.config.mjs --fix gen-types types",
+    "compare": "node compare.mjs",
+    "consumer": "node consumer/check.mjs"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "^5.10.0",
-    "@types/node": "^22.10.6",
     "@typescript-eslint/parser": "^8.72.0",
     "eslint": "^9.39.5",
     "eslint-plugin-import-x": "^4.17.1",

@@ -12,7 +12,7 @@
     "checkJs": false,
     "noEmit": false,
     "maxNodeModuleJsDepth": 0,
-    "types": ["node"],
+    "types": [],
     "noEmitOnError": false
   },
   "include": ["../../src/**/*.js"],
