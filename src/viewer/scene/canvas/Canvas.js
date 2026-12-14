@@ -336,7 +336,7 @@ class Canvas extends Component {
 
         if (!this.gl) {
 
-            this.error('Failed to get a WebGL context');
+            this.error('\n  Failed to get a WebGL2 context.\n  Please visit https://get.webgl.org/webgl2 to make sure your browser supports WebGL2.');
 
             /**
              * Fired whenever the canvas failed to get a WebGL context, which probably means that WebGL
