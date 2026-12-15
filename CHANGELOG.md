@@ -1,6 +1,20 @@
 ## xeokit-sdk Changelog
 
 
+# [v2.6.115](https://github.com/xeokit/xeokit-sdk/compare/v2.6.114...v2.6.115)
+
+### 15 Dec 2026
+
+-  XEOK-511 Add scaleAxis for Ortho.js camera [#2088](https://github.com/xeokit/xeokit-sdk/pull/2088)
+-  XEOK-486 Replace cxConverter link to xeoIFC in GLTFLoaderPlugin.js [#2090](https://github.com/xeokit/xeokit-sdk/pull/2090)
+-  Update README.md with xeokit data engine [#2091](https://github.com/xeokit/xeokit-sdk/pull/2091)
+-  Remove ES5 and CommonJS builds from the npm package
+-  XEOK-534 Skip drawing a layer until it's finalized [#2095](https://github.com/xeokit/xeokit-sdk/pull/2095)
+-  XEOK-535 Add test page information to the failed WebGL context error message [#2098](https://github.com/xeokit/xeokit-sdk/pull/2098)
+-  XEOK-536 Fix Missing input "materialEmissive" with NavCubePlugin [#2099](https://github.com/xeokit/xeokit-sdk/pull/2099)
+-  XEOK-537 Throw an Error if couldn't get a WebGL context [#2101](https://github.com/xeokit/xeokit-sdk/pull/2101)
+
+
 # [v2.6.114](https://github.com/xeokit/xeokit-sdk/compare/v2.6.113...v2.6.114)
 
 ### 02 Sep 2026
