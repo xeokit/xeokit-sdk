@@ -344,6 +344,8 @@ class Canvas extends Component {
              * @event webglContextFailed
              */
             this.fire("webglContextFailed", true, true);
+
+            throw new Error("Failed to get a WebGL2 context. Please visit https://get.webgl.org/webgl2 to make sure your browser supports WebGL2.");
         }
 
         // data-textures: avoid to re-bind same texture
