@@ -226,8 +226,7 @@ export const DrawShaderSource = function(meshDrawHash, programVariables, geometr
                 src.push("alpha *= diffuseTexel.a;");
             }
 
-            src.push(`vec3 emissiveColor = ${((phongMaterial || metallicMaterial || specularMaterial) && materialEmissive) || "vec3(0.0)"};`);
-            (phongMaterial || metallicMaterial || specularMaterial) && emissiveMap && src.push(`emissiveColor = ${emissiveMap(texturePos)}.rgb;`);
+            src.push(`vec3 emissiveColor = ${((phongMaterial || metallicMaterial || specularMaterial) && emissiveMap) ? `${emissiveMap(texturePos)}.rgb` : (((phongMaterial || metallicMaterial || specularMaterial) && materialEmissive) || "vec3(0.0)")};`);
 
             if (hasNonAmbientLighting) {
 
