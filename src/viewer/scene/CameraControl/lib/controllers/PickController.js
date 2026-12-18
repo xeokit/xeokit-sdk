@@ -153,7 +153,10 @@ class PickController {
             this.pickResult = this._scene.pick({
                 pickSurface: true,
                 pickSurfaceNormal: false,
-                canvasPos: this.pickCursorPos
+                canvasPos: this.pickCursorPos,
+                snapRadius:   this._configs.snapRadius,
+                snapToVertex: this._configs.snapPickSurface && this._configs.snapToVertex,
+                snapToEdge:   this._configs.snapPickSurface && this._configs.snapToEdge
             });
             if (this.pickResult) {
                 this.picked = true;
