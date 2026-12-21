@@ -1,6 +1,14 @@
 ## xeokit-sdk Changelog
 
 
+# [v2.6.116](https://github.com/xeokit/xeokit-sdk/compare/v2.6.115...v2.6.116)
+
+### 21 Dec 2026
+
+-  XR-108 PotreeLoaderPlugin introduction [#2097](https://github.com/xeokit/xeokit-sdk/pull/2097)
+-  XEOK-538 Register pickColor attribute for "lines" VBO primitive; Expose CameraControl::snapPickSurface get/set [#2104](https://github.com/xeokit/xeokit-sdk/pull/2104)
+
+
 # [v2.6.115](https://github.com/xeokit/xeokit-sdk/compare/v2.6.114...v2.6.115)
 
 ### 15 Dec 2026
