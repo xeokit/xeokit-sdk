@@ -290,6 +290,20 @@ export declare class CameraControl extends Component {
   get snapRadius(): number;
 
   /**
+   * Sets whether to rely on snapToVertex and snapToEdge while picking the rotation pivot.
+   *
+   * @param {boolean} snapPickSurface.
+   */
+  set snapPickSurface(arg: boolean);
+
+  /**
+   * Gets whether to rely on snapToVertex and snapToEdge while picking the rotation pivot.
+   *
+   * @returns {boolean}
+   */
+  get snapPickSurface(): boolean;
+
+  /**
    * If `true`, the keyboard shortcuts are enabled ONLY if the mouse is over the canvas.
    * 
    * @param {boolean} arg

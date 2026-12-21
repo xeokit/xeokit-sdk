@@ -245,9 +245,7 @@ export class VBOLayer extends Layer {
                 buffer.metallicRoughness.append([ cfg.metallic ?? 0, cfg.roughness ?? 255 ], portionSize);
             }
 
-            if (primitive !== "lines") {
-                buffer.pickColors.append(cfg.pickColor.slice(0, 4), portionSize);
-            }
+            buffer.pickColors.append(cfg.pickColor.slice(0, 4), portionSize);
 
             this._portions.push(portion);
             model.numPortions++;

@@ -740,6 +740,7 @@ class CameraControl extends Component {
             snapToVertex: DEFAULT_SNAP_VERTEX,
             snapToEdge: DEFAULT_SNAP_EDGE,
             snapRadius: DEFAULT_SNAP_PICK_RADIUS,
+            snapPickSurface: false,
 
             keyboardEnabledOnlyIfMouseover: true,
 
@@ -1116,6 +1117,27 @@ class CameraControl extends Component {
      */
     get snapRadius() {
         return this._configs.snapRadius;
+    }
+
+    /**
+     * Sets whether to rely on snapToVertex and snapToEdge while picking the rotation pivot.
+     * Helps with "lines" pivoting.
+     *
+     * Default value is false.
+     *
+     * @param {boolean} snapPickSurface.
+     */
+    set snapPickSurface(snapPickSurface) {
+        this._configs.snapPickSurface = snapPickSurface;
+    }
+
+    /**
+     * Gets whether to rely on snapToVertex and snapToEdge while picking the rotation pivot.
+     *
+     * @returns {boolean}
+     */
+    get snapPickSurface() {
+        return this._configs.snapPickSurface;
     }
 
     /**
